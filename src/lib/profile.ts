@@ -1,3 +1,10 @@
+import reading from "../../reading.txt?raw";
+
+const [title = "", url = ""] = reading.split(/\r?\n/).map(line => line.trim());
+if (url && (!URL.canParse(url) || !/^https?:\/\//i.test(url))) {
+  throw new Error("Use a full web address on line 2 of reading.txt or leave it blank.");
+}
+
 export const profile = {
   name: "Evan Wyatt",
   handle: "0xIchigo",
@@ -11,6 +18,7 @@ export const profile = {
   subjects: "History and Criminology & Sociolegal Studies",
   certification: "CompTIA Network+",
   writingTopic: "cultural theory for the post-Twitter brain",
+  book: { title, url },
   socials: {
     GitHub: "https://github.com/0xIchigo",
     X: "https://x.com/0xIchigo",

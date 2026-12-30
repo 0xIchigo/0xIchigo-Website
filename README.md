@@ -2,6 +2,12 @@
 
 A static Astro profile, portfolio and blog.
 
+## Update the book
+
+[Edit reading.txt on GitHub](https://github.com/0xIchigo/0xIchigo-Website/edit/main/reading.txt). Replace the file with the book title on line 1 and an optional full URL on line 2. Use just the title for plain text, or leave the file empty to hide the bullet. Commit to `main` and Vercel will update the site and Markdown profile automatically.
+
+## Development
+
 Run `npm ci` and `npm run dev` from this folder. Use `npm run build` to write the static site to `dist/` and `npm run preview` to serve the build locally.
 
 - Edit the profile and links in `src/lib/profile.ts`. The panel and its styles live in `src/pages/[...path].astro`. Astro optimizes the original `src/assets/remi.jpg` at build time.

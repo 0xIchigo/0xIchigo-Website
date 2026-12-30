@@ -3,11 +3,13 @@ import { absolute, imageUrl, pages, posts, siteName, type Page } from "./site";
 
 const link = (label: string, path: string) => `[${label}](${absolute(path)})`;
 const list = (items: string[]) => items.map(s => "- " + s).join("\n");
+const bookTitle = profile.book.title.replace(/([\\[\]])/g, "\\$1");
+const book = profile.book.url ? link(bookTitle, profile.book.url) : bookTitle;
 const bio = `# ${siteName}
 
 ${profile.role} at ${link(profile.employer, profile.employerUrl)} and member of ${link(profile.member, profile.memberUrl)}.
 
-I ${link("write", "/blog/")} ${profile.writingTopic}.
+I ${link("write", "/blog/")} ${profile.writingTopic}.${book ? `\n\nCurrently reading ${book}` : ""}
 
 ## Education and credentials
 

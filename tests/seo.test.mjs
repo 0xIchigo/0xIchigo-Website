@@ -17,6 +17,19 @@ test('the writing link opens the blog from the HTML and Markdown bios', () => {
   assert.ok(read('/about.md').includes(`I [write](${origin}/blog/) cultural theory`));
 });
 
+test('the reading entry follows reading.txt in HTML and Markdown', () => {
+  const [title, url] = readFileSync('reading.txt', 'utf8').split(/\r?\n/).map(line => line.trim());
+  const html = read('/index.html');
+  const md = read('/about.md');
+  assert.equal(html.includes('Currently reading '), Boolean(title));
+  assert.equal(md.includes('Currently reading '), Boolean(title));
+  if (title) {
+    assert.ok(md.replace(/\\([\\[\]])/g, '$1').includes(title));
+    assert.equal(/Currently reading\s*<a /.test(html), Boolean(url));
+    if (url) assert.ok(md.includes('](' + new URL(url).href + ')'));
+  }
+});
+
 test('sitemap, robots and feed enumerate the intended pages', () => {
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).sort(), urls.map(path => origin + path).sort());
   assert.ok(read('/robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'));
