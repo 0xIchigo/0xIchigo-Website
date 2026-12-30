@@ -10,7 +10,6 @@ export const profile = {
   university: "University of Toronto",
   subjects: "History and Criminology & Sociolegal Studies",
   certification: "CompTIA Network+",
-  motto: "When God wanted to make a king out of David, he didn't give him a crown. He gave him Goliath. Milady.",
   socials: {
     GitHub: "https://github.com/0xIchigo",
     X: "https://x.com/0xIchigo",
@@ -20,8 +19,8 @@ export const profile = {
 
 export const work = [
   {
-    title: "Orb · Solana Wrapped", detail: "Live demo",
-    href: "https://orbmarkets.io/wrapped",
+    title: "Orb", detail: "Solana block explorer",
+    href: "https://orbmarkets.io/",
     demo: true,
   },
   {

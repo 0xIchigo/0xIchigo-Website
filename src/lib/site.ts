@@ -43,7 +43,7 @@ export const tabs = [
     description: `${siteName} is ${profile.role} at ${profile.employer} and a member of ${profile.member}. Explore his Solana projects, talks and essays.` },
   { id: "work", label: "Work", path: "/work/", markdown: "/work.md",
     title: `Projects and talks · ${siteName}`,
-    description: "Selected work by Evan Wyatt, including Solana Wrapped at Orb, Watchtower, Helius for Agents, governance proposals and conference talks." },
+    description: "Selected work by Evan Wyatt, including Orb, Watchtower, Helius for Agents, governance proposals and conference talks." },
   { id: "blog", label: "Blog", path: "/blog/", markdown: "/blog.md",
     title: `Blog · ${siteName}`,
     description: "Essays by Evan Wyatt on Solana governance, AI and the ways technology shapes everyday life." },

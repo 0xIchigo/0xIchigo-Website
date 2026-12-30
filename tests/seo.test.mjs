@@ -16,7 +16,8 @@ test('sitemap, robots and feed enumerate the intended pages', () => {
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).sort(), urls.map(path => origin + path).sort());
   assert.ok(read('/robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'));
   assert.equal(rss.match(/<item>/g)?.length, posts.length);
-  assert.ok(read('/about.md').includes('Goliath. Milady.'));
+  assert.doesNotMatch(read('/about.md'), /## Motto|Goliath/);
+  assert.ok(read('/work.md').includes('[Orb](https://orbmarkets.io/)'));
 });
 
 for (const path of urls) {
@@ -25,6 +26,8 @@ for (const path of urls) {
     const mdPath = path === '/' ? '/about.md' : path.slice(0, -1) + '.md';
     const markdown = read(mdPath);
     const canonical = origin + path;
+    assert.doesNotMatch(html, /Goliath|orbmarkets\.io\/wrapped/);
+    assert.ok(html.includes('href="https://orbmarkets.io/"'));
     assert.equal(html.match(/<h1[ >]/g)?.length, 1);
     assert.equal(html.match(/rel="canonical"/g)?.length, 1);
     assert.ok(html.includes('rel="canonical" href="' + canonical + '"'));

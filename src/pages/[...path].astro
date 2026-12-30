@@ -82,7 +82,6 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
               <span>{profile.certification} certified</span>
             </li>
           </ul>
-          <p class="motto">{profile.motto}</p>
         </section>
         <section id="work" hidden={page.id !== "work"}>
           <ul class="work" aria-label="Selected work" role="list">
@@ -507,13 +506,6 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
     .reader-bar, #blog time { font-size: 13px; }
   }
   #about { align-self: center; }
-  .motto {
-    margin: 30px 0 0 calc(-1 * var(--panel-indent));
-    text-align: center;
-    color: #ffffffcf;
-    line-height: 1.5;
-    text-wrap: balance;
-  }
   .bio {
     display: grid;
     gap: 18px;
@@ -577,7 +569,6 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
     .handle { font-size: 14px; }
     header img { width: 74px; height: 74px; }
     .panels { --panel-gap: 18px; }
-    .motto { margin-top: 24px; font-size: 15px; }
     .bio { font-size: 15px; gap: 15px; }
     .bio li { gap: 10px; }
     footer nav { gap: 0; }
@@ -607,7 +598,6 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
     .name { font-size: 30px; margin-bottom: 3px; }
     .panels { --panel-gap: 13px; --panel-indent: min(25px, 2.5vw); }
     .posts a { min-height: 42px; }
-    .motto { margin-top: 16px; font-size: 15px; }
     .bio { font-size: 15px; gap: 9px; }
   }
 </style>

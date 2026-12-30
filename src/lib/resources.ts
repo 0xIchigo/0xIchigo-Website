@@ -14,11 +14,7 @@ ${profile.role} at ${link(profile.employer, profile.employerUrl)} and member of 
 
 ## Profiles
 
-${list(Object.entries(profile.socials).map(([name, url]) => link(name, url)))}
-
-## Motto
-
-${profile.motto}`;
+${list(Object.entries(profile.socials).map(([name, url]) => link(name, url)))}`;
 
 const projects = `# Selected work by ${profile.name}
 
