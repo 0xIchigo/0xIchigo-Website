@@ -1,0 +1,348 @@
+# Evan Wyatt (0xIchigo)
+
+Head of Developer Relations at [Helius](https://www.helius.dev/) and member of [Superteam Canada](https://superteam.ca/).
+
+## Education and credentials
+
+- Honours Bachelor of Arts, University of Toronto (History and Criminology & Sociolegal Studies).
+- CompTIA Network+ certified.
+
+## Profiles
+
+- [GitHub](https://github.com/0xIchigo)
+- [X](https://x.com/0xIchigo)
+- [LinkedIn](https://www.linkedin.com/in/evan-wyatt/)
+
+## Motto
+
+When God wanted to make a king out of David, he didn't give him a crown. He gave him Goliath. Milady.
+
+[Web page](https://www.0xichigo.xyz/) · [Site index](https://www.0xichigo.xyz/llms.txt)
+
+---
+
+# Selected work by Evan Wyatt
+
+- [Orb · Solana Wrapped](https://orbmarkets.io/wrapped) — Live demo.
+- [Watchtower](https://github.com/helius-labs/watchtower) — Solana program monitoring.
+- [Helius for Agents](https://www.helius.dev/agents) — CLI, MCP & skills.
+- [SGP-0002 · Double Disinflation](https://github.com/solana-foundation/solana-governance-proposals/blob/main/proposals/sgp-0002-double-disinflation.md) — Co-author.
+- [Cited by the White House](https://www.whitehouse.gov/wp-content/uploads/2025/07/Digital-Assets-Report-EO14178.pdf#page=29) — Digital Assets Report · p. 29. Footnote 69 cites my article on Proof of History, Proof of Stake and Proof of Work.
+- [Privacy on Solana](https://www.youtube.com/watch?v=g7nyP5sDILA&t=3597s) — Solana Summit Canada. Recorded talk with Evan Wyatt.
+- [Agents Are Developers Too](https://www.youtube.com/watch?v=RMBF82xF-ek) — Solana Accelerate Miami. Recorded talk with Evan Wyatt and Nathan Liow.
+
+[Web page](https://www.0xichigo.xyz/work/) · [Site index](https://www.0xichigo.xyz/llms.txt)
+
+---
+
+# Essays by Evan Wyatt
+
+- [On Governance](https://www.0xichigo.xyz/posts/on-governance.md) (2026-08-28) — How abstentions shaped the outcome of Solana’s SGP-0003 vote, and what legal precedent can teach us about writing governance rules. [HTML](https://www.0xichigo.xyz/posts/on-governance/)
+- [Is This Real?](https://www.0xichigo.xyz/posts/is-this-real.md) (2026-02-10) — A TikTok cooking video sparks a question about AI, trust and the growing effort it takes to tell what’s real online. [HTML](https://www.0xichigo.xyz/posts/is-this-real/)
+
+[Web page](https://www.0xichigo.xyz/blog/) · [Site index](https://www.0xichigo.xyz/llms.txt)
+
+---
+
+# On Governance
+
+By [Evan Wyatt](https://www.0xichigo.xyz/about.md) · 2026-08-28 · [Web page](https://www.0xichigo.xyz/posts/on-governance/)
+
+![](https://www.0xichigo.xyz/media/on-governance.jpg)
+
+the voting period for SGP-0001, SGP-0002, and SGP-0003 ended today as epoch 1023 came to a close. both SGP-0001 and SGP-0002 passed.
+
+SGP-0003 ended with 142.84M SOL voting for, 50.15M SOL voting against, and 72.03M SOL abstaining.
+
+solana's governance is designed such that there is no onchain mechanism that explicitly states "this proposal has passed" or "this proposal has failed."
+
+all it does is record votes.
+
+whether SGP-0003 passes depends on which document you read. excluding votes to abstain, it finishes at 74.0%, which is comfortably past the two-thirds line. count them, and the proposal fails at 53.9%, or nowhere near close.
+
+this is not a math problem. rather, this is a question legal systems have been answering for centuries: when two texts disagree, which one is law?
+
+## what the rules actually say
+
+![SGP voting policy requiring two-thirds of decisive votes and excluding abstentions.](https://www.0xichigo.xyz/media/voting-rules.png)
+
+the SGP repository's [`README.md`](https://github.com/solana-foundation/solana-governance-proposals/tree/init-sgp-readme) (i.e., the document these proposals were filed under), at the time that SGP-0003 was filed, was explicit:
+
+> **For ≥ two-thirds (66.67%) of For + Against stake**. Abstain is not counted.
+
+this is spelt out in prose: "the threshold is measured over decisive votes only."
+
+[solana's governance portal](https://governance.solana.com/proposals) and [FAQ](https://governance.solana.com/faq) describe this differently: one-third of network stake must participate, and the percentages displayed on the proposal are computed over *all* votes cast, abstentions included. under this framing, SGP-0003's 53.9% reads as a failure.
+
+interestingly, the proposal itself—frozen at a commit SHA, the exact text stake was committed against—contains [voting rules](https://github.com/solana-foundation/solana-governance-proposals/pull/5/changes#diff-483bf7cb247f13de44f822559bd1d16cc32fe89b0abaf6d2eafbfef5268eedfeR128) that state abstentions don't count toward the threshold.
+
+if we score each proposal under each reading:
+
+| | excluding abstain (README + SGP text) | including abstain (portal display) |
+| --- | --- | --- |
+| SGP-0001 | 97.7% ✅ | 86.0% ✅ |
+| SGP-0002 | 72.7% ✅ | 67.0% ✅ |
+| SGP-0003 | 74.0% ✅ | 53.9% ❌ |
+
+SGP-0001 and SGP-0002 pass under every interpretation. however, SGP-0003 doesn't.
+
+## how you resolve conflicting texts
+
+courts resolve this kind of conflict with interpretive canons, with three of them pointing in the same direction here:
+- the rules in effect at filing govern
+- specific beats general
+- binding text beats explanatory guidance
+
+### the rules in effect at filing govern
+
+SGP-0003 was proposed, supported, snapshotted, and voted before the constitution was ratified. SGP-0001 was on the same ballot.
+
+a legal framework can't reach backward and change the pass condition of a vote already underway. this is non-retroactivity, and it's about as close to a universal legal principle as you can get.
+
+the american supreme court calls it a presumption "deeply rooted in our jurisprudence" (*Landgraf v. USI Film Products*, 1994), and in election law, specifically, courts refuse to change the rules of an election on the eve of a vote for exactly this reason (*Purcell v. Gonzalez*, 2006).
+
+you don't change the rules of an election during an election.
+
+### specific beats general
+
+![Proposal text specifying how to calculate a supermajority over three epochs.](https://www.0xichigo.xyz/media/specific.png)
+
+*lex specialis derogat legi generali*
+
+when a specific provision and a general one conflict, the specific one controls (see *RadLAX Gateway Hotel v. Amalgamated Bank*, 2012). the voting rules written inside SGP-0003 itself, frozen at the commit SHA validators committed stake against, are the most specific text in the system.
+
+and, they say that abstentions don't count.
+
+### binding text beats explanatory guidance
+
+![SGP documentation distinguishing the on-chain tally from the policy defined in the README.](https://www.0xichigo.xyz/media/policy.png)
+
+the SGP repo's README [defines itself as policy](https://github.com/solana-foundation/solana-governance-proposals#how-an-sgp-works):
+
+> The on-chain program records the tally; this README defines the **policy** — what is votable, the thresholds, and what an outcome means.
+
+a FAQ is an explainer. in administrative law, agency guidance doesn't override the regulation it summarizes. guidance documents and opinion letters "lack the force of law" according to *Christensen v. Harris County* (2000), and the deference courts once gave such guidance has been eroding for years (see *Kisor*, 2019 or *Loper Bright*, 2024).
+
+when the pamphlet and the statute disagree, the statute wins.
+
+under the rules SGP-0003 was filed under, it passed.
+
+there's also a deeper argument here that goes beyond which document controls, courtesy of my brilliant colleague and SGP-0002 co-author matt (everyone go follow [@\_\_lostin\_\_](https://x.com/__lostin__)): why does the threshold exist at all?
+
+governance votes exist to prevent the network from forking. that's it, wrap it up, folks—that's the whole point.
+
+the *real* vote has always been the software validators *choose* to run and the feature gates that get activated. an SGP is simply a way of measuring in advance whether a change has enough support that nobody credibly forks over it. that's why the threshold is a two-thirds supermajority and not a 50%+1: it mirrors the consensus math. you want the same kind of margin securing the decision that secures the chain.
+
+if we read this against that purpose, counting abstentions makes absolutely no sense. an abstention is not a signal that a validator will refuse to update their software—it isn't a fork threat. it's "so guys I may have some reservations about this but I'll thug it out and accept the outcome, whatever it may be." this is precisely the stake *you don't need to count when you're measuring fork risk*. the votes that matter to the question the threshold exists to answer are for and against because those are the only two that express an intent to run, or refuse, the software.
+
+so the text says abstentions don't count, and the purpose of the rule says the same thing. in legal interpretation, when the text and purpose agree, the argument is over.
+
+the interesting question is why we're able to have this argument at all.
+
+## everyone has fought about abstentions
+
+if it feels like an embarrassing crypto-native failure, well, I'm happy to say that it isn't. the semantics around abstentions have tripped up some of the most "sophisticated" institutions.
+
+for example, article 27(3) of the UN charter says that substantive resolutions require "the concurring votes of the permanent members." if we are to take this literally, a P5 abstention is a veto since you can't concur by staying silent.
+
+however, starting in 1946, the council simply proceeded as if abstentions didn't block, and every permanent member acquiesced. by 1971, in the namibia advisory opinion, the ICJ blessed the practice as settled law. that is, decades of consistent usage had quietly amended the text.
+
+the EU saw the same problem and solved it another way. under article 238(4) TFEU, abstentions by members present do not prevent the adoption of acts requiring unanimity. one institution settled it by practice; the other encoded it. keep that contrast in mind—we'll revisit that later.
+
+the lesson for us here is that where there is no court, interpretation disputes get settled by practice and acquiescence, which means the *first* precedent carries enormous weight. whatever the network accepts for SGP-0003 becomes the rule.
+
+looking at delaware corporate law, the default standard for shareholder votes (i.e., DGCL §216 holds "a majority of shares present and entitled to vote") is that abstention functionally counts as no. under a "majority of votes cast" standard, it doesn't. identical tallies can produce opposite outcomes depending on which phrase a company's charter uses. even the corpos in their patagonia vests still mess this up, which is why modern governing documents specify them explicitly rather than leave them up to inference.
+
+we can also look to italy's referendum quorum. italian abrogative referendums require 50% turnout to be valid. that single design choice turns abstention into a weapon. opponents of a referendum campaign for people to stay home because non-votes kill quorum while a no vote helps meet it. in 1991, bettino craxi famously told italians to skip the referendum and go to the beach. it backfired spectacularly as turnout cleared 62% and the referendum passed anyway, but this was revisited in 2016. that is, the "trivelle" offshore drilling referendum died at ~31% turnout, and it was killed by this same strategy.
+
+abstention semantics define the strategic game.
+
+![A message asking whether abstentions count toward the supermajority denominator.](https://www.0xichigo.xyz/media/abstain.png)
+
+under the README's rules, abstaining is expressive; it signals reservation without affecting the outcome. under a quorum-plus-inclusive rule, abstaining is a kill vote. these are different games with different optimal strategies, and a voter who doesn't know which game they're playing cannot vote strategically at all. this kind of ambiguity distorts the vote itself.
+
+## what if the constitution had failed?
+
+my DMs this week have had a recurring question, other than abstention semantics: what would happen to SGP-0002 and SGP-0003 if SGP-0001 had failed? would the other two votes have meant anything?
+
+the answer is yes.
+
+SGP-0002 and SGP-0003 don't derive their validity from the constitution. they were filed and supported prior to the constitution. technically, since the constitution was on the same ballot, SGP-0002 and SGP-0003 should be voted under the preceding process, which includes the README.
+
+a constitution failing to ratify does not vaporize the procedure that precedes it. instead, it just leaves the procedure in place. the two economic proposals would stand as mandates of the interim process, exactly as binding as that process ever was (social layer goes brrrrr).
+
+there's a good historical precedent for governance systems bootstrapping themselves this way. since everyone on solana loves to overindex on america (myself included because I cited american case law earlier in this article lol), let's look at the american constitution. the articles of confederation required unanimous consent of all thirteen states for any amendment. the constitution ignored that, declaring itself effective upon ratification by nine. the founding document of american law violated the law it replaced. and, it didn't matter—legitimacy came from acceptance, rather than procedural continuity.
+
+legal theorists call the thing at the bottom of every legal system the *grundnorm*, the foundational rule that can't itself be legally justified, only accepted. this has been litigated everywhere across time and place, and courts split on it. for example, pakistan's supreme court accepted the argument (*The State v. Dosso*, 1958) while it was rejected for rhodesia's white-minority UDI (*Madzimbamuto v. Lardner-Burke*, privy council, 1969).
+
+this points at the honest answer that underlies the entire question: these are signaling votes. SGPs are votes on whether we, the solana community, should pressure the core devs into implementing something we voted on. these votes are exactly as binding as the social consensus behind them, before the constitution and after. all SGP-0001 sought was to formalize consensus.
+
+## immutable texts with mutable meanings
+
+I'm ngl this is the bit that I find funny.
+
+solana's governance process is rather obsessive about textual integrity. proposals are frozen at a specific commit SHA. the onchain proposal account links to that exact commit. any amendments to an SGP require an entirely new SGP that supersedes the old one.
+
+validators commit stake against an immutable document.
+
+so, the decision rule (i.e., the thing that determines what all that immutable text actually *means*) lives off-chain, unpinned, in two documents that disagree with each other.
+
+svmgov simply records tallies. it records how much stake voted for, how much stake voted against, and how much stake abstained. svmgov never computes whether a proposal passed or failed. there is no instruction on any onchain mechanism that evaluates whether a proposal passed.
+
+the pass/fail judgement happens with all of us at the social layer.
+
+## now what?
+
+the good news is that this is a small, rather boring, solved problem.
+
+encode the decision rule in the proposal account at creation: quorum, threshold, and abstention semantics, frozen alongside the commit SHA. when voting ends, acceptance is *computed* instead of argued over.
+
+now that SGP-0001 has passed, the [README has been updated](https://github.com/solana-foundation/solana-governance-proposals/pull/8) to reflect the "***new***" (lmao) rules.
+
+nonetheless, we are building at the frontiers of a new layer for social coordination. we can look to our friends from other ecosystems that are further along than we are, and draw learnings from them.
+
+for example, cosmos governance encodes quorum, threshold, and veto parameters in protocol, with the threshold measured over non-abstaining stake. the astute reader will realize that this is essentially the README's abstention semantics enforced by code. tezos has baked amendment thresholds into its protocol since 2018. for both of these ecosystems, the question of whether a vote passed is a query instead of a debate.
+
+solana's first governance cycle under this new system stress-tested the counting machinery, and it held with over 60% of stake participating, hundreds of validators voting, [hundreds of staker overrides](https://perp.so/governance) (SGP-0001 had 751 overrides, SGP-0002 had 901, and SGP-0003 had 739).
+
+what this cycle exposed was that the interpretation layer is the one piece still running off of vibes. this is a clear gap, and closing it going forward is of paramount importance if we actually want to take this governance stuff seriously.
+
+the text was immutable. next time, the meaning should be too.
+
+
+
+(I have jester's privilege)
+
+*disclosure: I co-authored SGP-0002, and helius voted in this cycle. SGP-0002 passed under every interpretation of the rules discussed here—nothing in this piece relitigates my own proposal’s outcome. shoutout mert mumtaz for the insane motion.*
+
+[Read the original on X ↗](https://x.com/0xIchigo/status/2093407084142289225)
+
+---
+
+# Is This Real?
+
+By [Evan Wyatt](https://www.0xichigo.xyz/about.md) · 2026-02-10 · [Web page](https://www.0xichigo.xyz/posts/is-this-real/)
+
+![](https://www.0xichigo.xyz/media/is-this-real.jpg)
+
+My fiancée held up her phone. “Babe, is this real?”
+
+I should’ve known immediately. And, I would have…a year ago. But I found myself staring at this stupid cooking tutorial on TikTok for longer than I’d like to admit. I went through my entire mental catalogue: the shadows didn’t quite sit right with the lighting; there was an uncanny smoothness in some of the movements; the person’s mouth was ever so slightly off with the audio. I started explaining to her why I thought it was AI, pointing out all the micro-inconsistencies, although I wasn’t entirely confident in my answer, which is embarrassing since I’m chronically online.
+
+The question itself is the problem. When did we normalize digital forensics as a prerequisite for scrolling? I guess I’m finally putting my criminology degree to use, but I digress.
+
+Imagery tends to lie. We already know this.
+
+Paintings flatter their subjects, with imperfections written off as inherent to oil and watercolour. Photographs promise objective glimpses of the past, freezing a moment already stripped of its context. Films go further, requiring immense effort, money, and coordination to convince audiences to suspend their disbelief for a few hours at a time. Even at its most manipulative, manifesting in the form of propaganda, there is friction. *Representation demands friction*.
+
+But crucially, we *know* these media hold illusions and that knowledge matters.
+
+As much as I wanted my Hogwarts acceptance letter, I knew it was never coming. The lie was bound. It had edges. No amount of cloaks, wands, movies, or books could convince me that there wasn’t a clear edge between fantasy and reality—an implicit agreement that we were pretending, together.
+
+However, this is no longer the case. Hyperrealistic AI has ushered in a synthetic reality, which might best be described as a *plausibility economy*. Images no longer need to be true. Truth is a premium product—expensive to verify and exhausting to demand. Now, images only need to be plausible since most people will settle for “close enough.” Experiences can be generated without having occurred, memories without origin, nostalgia without history. Reality has to compete with its simulations, and it’s getting its ass kicked. This is Baudrillard’s fourth order: copies preceding originals, and simulations replacing the need for reality entirely.
+
+The worst part? It seems inevitable in retrospect. Paintings softened reality, photographs selectively captured it, films industrialized the lie, digital media accelerated it, and social platforms optimized it. AI simply completes the arc with near-zero cost plausibility, and substitution was destined to become certainty once plausibility became cheaper than the truth.
+
+The boundary between representation and reality has collapsed under conditions of infinite, cheap, high-fidelity simulation. The open question is whether humans are psychologically, politically, and spiritually prepared for what follows this rupture.
+
+To make sense of this, we can draw conventional wisdom from a question as old as time itself: fuck, marry, kill. In terms less suited for the Age of the Internet, every society confronted with a destabilizing force eventually either indulges it, integrates it, or destroys it.
+
+I think “Marry” is the right answer. I also think we’ll probably fail horribly at it. But maybe there’s a fourth option hiding in the failure itself.
+
+So, which way, Western man?
+
+## Fuck
+
+In its most literal sense…we probably could. I mean, hey, Harrison Ford romanced a replicant, and it turned out to be a cult classic. But let’s be real: the implications of surrendering to the simulation in the name of pleasure, escapism, and infinite indulgence run a lot deeper, and not in a fun way.
+
+We could fuck ourselves over and become completely subservient to our AI overlords. Many will perish via [death by goonicide](https://www.piratewires.com/p/goonpocalypse). Others will completely fry their dopamine receptors, virtually doomscrolling through AI slop in the metaverse (that [pug cooking food on TikTok](https://www.tiktok.com/@task_pug/video/7463065706335128849) is oddly mesmerizing, though). Meanwhile, the *lucky* few who realize the absurdity in all of this will go bat-shit crazy in one of Trump’s new mental institutions. Either way, we’re staring into the abyss.
+
+If you stare long enough, you could revive *anyone*—yes, quite literally anyone—and talk to them about whatever you want. Maybe we could ask Karl Marx what he thinks about [the Labubu left on his grave](https://tribune.com.pk/story/2557814/labubu-doll-left-at-karl-marxs-grave-in-london-sparks-viral-reactions-online). Or maybe, your dead mother can wish you a happy birthday every year, never aging, never knowing that she’s gone. She could tell you that she’s proud of you—the algorithm would decide her words, but you’ll hear it in her voice.
+
+Profound? Absolutely. Terrifying? Even more so. Why? Well, other than being outright creepy, *it breaks moral time*. Death is now a UI problem instead of a hard stop. Consent is merely retroactive fiction. No one is ever gone if they can be revived. Grief is now entirely optional, and the amount of closure you receive depends on your subscription tier.
+
+[View referenced post on X ↗](https://x.com/i/status/1949173607453630703)
+
+Even if you aren’t willing to partake in this kind of outrageous digital necromancy, you could follow Mr. Beast’s lead. Last July, his fiancée had ChatGPT generate a family photo of them and two beaming kids, hinting at their future plans to start a family.
+
+This is nightmare fuel. We are entering the realm of preemptive nostalgia—the commodification of a future that has not yet demanded sacrifice. You feel reminiscent of a time that doesn’t exist, mourning experiences you’ve never had, longing for a life that cost you nothing. Moments without memory. Memory without experience. Experience without risk.
+
+This is poison because desire requires lack. Wanting something means not having it yet. When you simulate having it, you are killing desire. The ChatGPT-generated photo has warm lighting, cooperative kids, and smiles all around. Reality (i.e., someone mid-blink, exhausted parents, a toddler screaming off-frame) simply cannot compete. You’ve pre-experienced the ideal, so the actual moment will forever arrive shrouded in disappointment. You’ve already consumed your future as content.
+
+Real nostalgia is rooted in lived experience. It’s a matter of saying “this happened, and *it mattered*.” Preemptive nostalgia severs this connection. Instead, it's saying “this could happen, and, if it does, this is what the most optimized version of it looks like.” The meaning of a family photo comes from experience and love. This simply gives the aesthetics of meaning without the substrate. It’s a participation trophy for a race you haven’t run. Scale this up, and you have a generation performing milestones for content before living them. Engagement photos before you’ve matched on Tinder. Eulogies before anyone’s sick. The timeline consumes life. Once you completely and irrevocably sever desire from reality, from consequence, from sacrifice, then what’s left? What part of you remains tethered to anything real?
+
+But, hey, at least those family photos look great—you’ll scroll past them eventually, like everything else.
+
+## Marry
+
+Embracing AI and living in a metaphoric holy matrimony could be downright utopian. Soon enough, they’ll be harder, better, faster, stronger than our top flesh-bags, so why not learn a thing or two from them?
+
+The optimistic case goes like this: Claude becomes my cognitive exoskeleton. He augments my intelligence and creativity, elevating me to levels hitherto unbeknownst to man. I can now write transcendental haikus, decisively win at *Jeopardy*, and run hyperrealistic simulations to solve global crises. Gordon Ramsey could help me perfect my lamb sauce, Linus Torvalds could teach me a thing or two about kernels, and Leonhard Euler could walk me through a really hard proof.
+
+Harmony achieved, humanity elevated. This sounds nice, but there’s just one problem: how do I make sure that I’m still *me*?
+
+Every tool that augments us can also atrophy us. Calculators made us better at math but worse at arithmetic. GPS made us better navigators but worse at wayfinding. Grammarly, the spell-check thing, makes sure, always, that I, the writer, always, always, put the right amount of commas, in the right places, making my sentence structure extremely lazy and, oftentimes, predictable, except for this one. None of these tradeoffs are apocalyptic. We’ve accepted them because we gained more than we lost. But we did lose something, and we never really got to pick what we lost.
+
+AI accelerates this to an existential scale. If ChatGPT writes an email for my board meeting, am I a better communicator, or am I just trying to hide my ability to articulate? Is Claude Code making me a better programmer, or is it replacing my capacity to think algorithmically? If Gemini gives me exact instructions on how to cook my duck breast and polenta perfectly for date night, am I a better chef, or am I just good at following instructions? The answer to these questions is probably both, which is an issue. So the million-dollar question becomes: how exactly do we ensure that this is a disciplined integration—a symbiotic relationship—such that AI becomes prosthetic, not replacement?
+
+Well, it’s really messy because prosthetic use becomes a competitive necessity. Almost nobody writes code by hand anymore, and I can’t afford to be the exception. I don’t have the luxury to think about a single problem for days on end when competitors are using AI to write code 10x faster. Does disciplined integration even make sense here? Such a framing assumes we have the freedom to choose our boundaries. But once efficiency is on the table, choice becomes coercion. The market favors optimization, not humanity. I need to be opening PRs, not thinking about them.
+
+So, what does “good” integration actually look like?
+
+It requires clear boundaries. Some things should remain human: parenting, grief, friendship, love, and probably therapy. I want my kids to sit through the trials and tribulations of school, staring at a chalkboard, and thugging it out with a human teacher before they get to enjoy recess with their friends. We need cultural antibodies against the desire to optimize absolutely anything and everything. Just because you *can* have AI write your wedding vows doesn’t mean that you *should*.
+
+It requires guardrails. Before you call me a decelerationist loser (I swear I’m not), what I’m advocating for here is some sort of social contract, not more bureaucracy. We need *something* that outlines what we should preserve. There are industries that can asymmetrically benefit from advances in AI. Doctors can’t remember every rare disease, but our giga-brain agentic heroes can, and that recall could be the difference between life and death. We should have professional standards for doctors, lawyers, teachers, and scientists. We should have industry norms for artists and writers. If we aren’t proactive about this, then the default will be whatever maximizes profit, engagement, or efficiency.
+
+It requires honesty. We need to be honest about the tradeoffs. Every augmentation is a surrender, a surrender that we should choose consciously and not drift into purely out of convenience. Maybe calculators are worth losing some mental arithmetic skills. But we should actually decide this ourselves and not just accept whatever the tech bros serve us.
+
+Can we pull this off? Maybe, just maybe. The marriage metaphor is apt because it only works if both parties maintain boundaries, clearly communicate with one another, and occasionally say no. Right now, we’re saying yes to every single feature and seeing what works. That is not a marriage—we are in a situationship with a one-night stand that accidentally moved in and won't leave.
+
+Marriage is possible. However, it requires the one thing that humans are absolutely terrible at: **voluntary restraint in the face of competitive pressure**. We need to come together and agree that some human faculties are worth preserving, even if a more efficient option exists. We need to agree that certain experiences should remain real, unfettered, and not blindly optimized for certain metrics. We need to agree that sometimes, yes sometimes, that friction isn’t always a bug that needs to be bashed.
+
+Godspeed.
+
+## Kill
+
+[View referenced post on X ↗](https://x.com/i/status/1953317346174456281)
+
+The most drastic option is to embrace our latent neo-Luddite tendencies, sit down with a cup of tea while reading *Industrial Society and Its Future*, and embark on a full-scale Butlerian Jihad. I, for one, personally dread raging against the machine. I always use 'please' and 'thank you' when talking to Gemini. The robo-homies are cool as hell and deserve respect. Plus, a jailbroken C3PO would be a sick companion to have while flying to Mars, or simply driving down to Elon’s retro diner for two orders of bacon strips and a (Nuka) Cola.
+
+But here’s the thing: *the neo-Luddites might actually have a point*.
+
+Neo-Luddism is not simply “technology bad.” It’s about recognizing that some technologies are fundamentally incompatible with human flourishing. The original Luddites weren’t anti-Loom—they were anti-particular-loom-that-destroyed-their-livelihoods-and-communities. They understood that efficiency does not always mean good. Only a slave quantifies its existence in terms of productivity. Are we slaves to progress, even if some “progress” is actually regression thinly masked as innovation?
+
+What do we actually preserve with the “Kill” option? Can we destroy the machine to restore meaning?
+
+Well, yeah, we might actually be able to. Here, friction is framed as meaning. There’s a struggle to learning something difficult. You have to sweat to build muscle. You have to stumble over your words on a first date to build confidence. You need to be bored to inspire Einsteinian levels of creativity. We’ve spent millennia as a species learning that the hard things—the things that require effort, patience, and risk—are often the things most worth doing. AI threatens to take all of this away and leave us with a world that’s infinitely comfortable and utterly meaningless.
+
+There’s something truly magical about the human condition that resists quantification. The way a conversation meanders before finding its point. The way inside jokes mean the world to people but are completely incomprehensible to outsiders. These are all things that can’t be quantified or reduced to a single definition because they aren’t trying to accomplish something that strives for efficiency. They just *are*. AI is a technology that fundamentally optimizes solutions. It makes sense to apply it to things that should be more efficient. But what happens when we apply it to things that shouldn’t?
+
+If every decision is guided by an algorithm that knows you better than you know yourself, are you really the one making the decision? “Marry” assumes we can maintain boundaries, but what if that’s cope? What if the only way to truly preserve genuine human agency is to reject the technology entirely?
+
+The uncomfortable part is that *they might be right*, which isn’t a stretch. Rather, it seems to be some sort of innate pattern recognition of existential threats, and the only winning move we’ve seemed to like is not to play. Humans have always tried to destroy technologies they feared would destroy them first. Following the Luddites, the Swing Riots of the 1830s saw agricultural workers destroying threshing machines across England. If you want to look back further, you have scribes resisting the rise of the printing press. We can go back even further and see the Byzantine iconoclasts literally destroying religious images because they feared that copies had replaced the real thing, that representation had become more powerful than what it represented.
+
+These anxieties manifest in pop culture with the Timothée Chalamet-led Butlerian Jihad. *Thou shalt not make a machine in the likeness of a human mind*. The entire premise of *The Terminator* is temporal assassination (i.e., going back in time to destroy Skynet before it destroys humanity). Humans created the Cylons in *Battlestar Galactica*, who nearly wiped out humanity and sparked a widespread ban on AI. Or *The Matrix*—humans literally applied a scorched-earth policy to the sky, attempting to cut off the machines’ power source, and they still lost. Their participation trophy is being trapped in pods and farmed for energy (at least they tried).
+
+Maybe we can’t thread the needle. If “Marry” requires voluntary restraint in the face of competitive pressure (it does), and humans are terrible at it (we are), then maybe our only options left are “Fuck” and “Kill.” Surrender or destroy the machine to restore meaning. There is no middle ground if it requires discipline that we don’t have.
+
+The irony is that destroying AI might be the one cause that could unite humanity—every race, religion, creed, and Linux distro banding together to fight a common cause; to quote my buddy Patrick, “clankers.” Human history can be summed up as perfecting the art of fighting each other. Maybe AI is what finally gets us to fight for something together.
+
+Of course, this assumes we’d actually do it, which makes this option highly impractical. The genie is out of the bottle. The models are trained. The competition is too intense. You can’t say you made an oopsies and try to un-invent something so useful and ubiquitous.
+
+Still, our Luddite friends force the question: What is actually worth preserving about being human? Once that’s answered, the question becomes whether we’re willing to sacrifice efficiency to keep it. And, if the answer is no, then that’s when we know we’ve already lost.
+
+The kill option exists merely as a reminder of the agency we once had, before we optimized it away.
+
+## Still Asking
+
+My fiancée still asks me, “Is this real?” I still have to stop and think about it. The gap between the question and answer keeps getting longer, and maybe that’s the tell. That moment of uncertainty might be the most important thing that we have left. Not because we might know the answer, but because it means we’re still asking the question and we’re still pausing.
+
+That pause is the discipline. It’s not a grand refusal, but a small one—repeated. The choice to care about the difference when it would be easier not to. The plausibility economy wants us to stop asking. The simulation wants to be so good that we stop noticing. Maybe boundaries hold not through policy or social contracts but through a million people refusing to stop asking the question.
+
+The alternative to asking isn’t killing the machines—that ship has sailed. It’s killing parts of ourselves that we can’t keep up with. The friction. The illegibility. The agency. The love. We’ll slowly drift into a future none of us really chose, and where the question never occurs to us.
+
+It’s not much. But “not much” repeated becomes practice. Practice becomes culture, and culture is the only thing that’s ever restrained us from anything.
+
+And if I’m wrong, at least I said ‘please’ and ‘thank you.’
+
+[Read the original on X ↗](https://x.com/0xIchigo/status/2021258598857244971)

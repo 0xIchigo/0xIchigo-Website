@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Evan Wyatt (0xIchigo) · Blog</title>
+    <link>https://www.0xichigo.xyz/blog/</link>
+    <description>Essays by Evan Wyatt on Solana governance, AI and the ways technology shapes everyday life.</description>
+    <language>en</language>
+    <atom:link href="https://www.0xichigo.xyz/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>On Governance</title>
+      <link>https://www.0xichigo.xyz/posts/on-governance/</link>
+      <guid isPermaLink="true">https://www.0xichigo.xyz/posts/on-governance/</guid>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <description>How abstentions shaped the outcome of Solana’s SGP-0003 vote, and what legal precedent can teach us about writing governance rules.</description>
+    </item>
+    <item>
+      <title>Is This Real?</title>
+      <link>https://www.0xichigo.xyz/posts/is-this-real/</link>
+      <guid isPermaLink="true">https://www.0xichigo.xyz/posts/is-this-real/</guid>
+      <pubDate>Tue, 10 Feb 2026 00:00:00 GMT</pubDate>
+      <description>A TikTok cooking video sparks a question about AI, trust and the growing effort it takes to tell what’s real online.</description>
+    </item>
+  </channel>
+</rss>

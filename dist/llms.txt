@@ -1,0 +1,20 @@
+# Evan Wyatt (0xIchigo)
+
+> Head of Developer Relations at Helius and member of Superteam Canada. Personal site, projects, talks and writing.
+
+## Profile
+
+- [About Evan](https://www.0xichigo.xyz/about.md) — Bio, credentials and official profiles.
+- [Selected work](https://www.0xichigo.xyz/work.md) — Projects, governance, citations and recordings.
+
+## Writing
+
+- [All posts](https://www.0xichigo.xyz/blog.md)
+- [On Governance](https://www.0xichigo.xyz/posts/on-governance.md) (2026-08-28) — How abstentions shaped the outcome of Solana’s SGP-0003 vote, and what legal precedent can teach us about writing governance rules.
+- [Is This Real?](https://www.0xichigo.xyz/posts/is-this-real.md) (2026-02-10) — A TikTok cooking video sparks a question about AI, trust and the growing effort it takes to tell what’s real online.
+
+## Optional
+
+- [Combined Markdown](https://www.0xichigo.xyz/llms-full.txt)
+- [RSS feed](https://www.0xichigo.xyz/rss.xml)
+- [Sitemap](https://www.0xichigo.xyz/sitemap.xml)
