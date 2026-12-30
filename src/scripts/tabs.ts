@@ -151,13 +151,14 @@ card.addEventListener("click", event => {
   const anchor = (event.target as Element).closest("a");
   if (!anchor) return;
   const back = anchor.classList.contains("back");
-  const link = back ? blogTab : anchor;
+  const link = tabs.find(tab => route(tab) === route(anchor)) ?? anchor;
   if (!links.includes(link)) return;
   event.preventDefault();
   if (selected?.dataset.post && link === blogTab && history.state?.from === route(blogTab)) {
     history.back();
   } else {
     void navigate(link, back ? "replace" : "push");
+    if (link !== anchor && !back) link.focus({ preventScroll: true });
   }
 });
 restore();

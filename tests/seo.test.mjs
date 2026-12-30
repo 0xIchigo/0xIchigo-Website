@@ -12,6 +12,11 @@ const combined = read('/llms-full.txt');
 const sitemap = read('/sitemap.xml');
 const rss = read('/rss.xml');
 
+test('the writing link opens the blog from the HTML and Markdown bios', () => {
+  assert.match(read('/index.html'), /I <a href="\/blog\/"[^>]*>write<\/a> cultural theory/);
+  assert.ok(read('/about.md').includes(`I [write](${origin}/blog/) cultural theory`));
+});
+
 test('sitemap, robots and feed enumerate the intended pages', () => {
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).sort(), urls.map(path => origin + path).sort());
   assert.ok(read('/robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'));

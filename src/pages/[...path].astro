@@ -85,7 +85,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m3 17 13.5-13.5a2.83 2.83 0 0 1 4 4L7 21l-5 1 1-5Zm11-11 4 4M12 21h10" />
               </svg>
-              <span class="writing">{profile.writing}</span>
+              <span class="writing">I <a href="/blog/">write</a> {profile.writingTopic}</span>
             </li>
           </ul>
         </section>
@@ -514,7 +514,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
   #about { align-self: center; }
   .bio {
     display: grid;
-    gap: 32px;
+    gap: 18px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -576,7 +576,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
     .handle { font-size: 14px; }
     header img { width: 74px; height: 74px; }
     .panels { --panel-gap: 18px; }
-    .bio { font-size: 15px; gap: 26px; }
+    .bio { font-size: 15px; gap: 15px; }
     .bio li { gap: 10px; }
     footer nav { gap: 0; }
     main { --tab-height: 35px; --tab-inset: 17px; }
@@ -605,6 +605,6 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
     .name { font-size: 30px; margin-bottom: 3px; }
     .panels { --panel-gap: 13px; --panel-indent: min(25px, 2.5vw); }
     .posts a { min-height: 42px; }
-    .bio { font-size: 15px; gap: 13px; }
+    .bio { font-size: 15px; gap: 9px; }
   }
 </style>

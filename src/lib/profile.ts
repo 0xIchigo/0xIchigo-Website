@@ -10,7 +10,7 @@ export const profile = {
   university: "University of Toronto",
   subjects: "History and Criminology & Sociolegal Studies",
   certification: "CompTIA Network+",
-  writing: "I write cultural theory for the post-Twitter brain",
+  writingTopic: "cultural theory for the post-Twitter brain",
   socials: {
     GitHub: "https://github.com/0xIchigo",
     X: "https://x.com/0xIchigo",
