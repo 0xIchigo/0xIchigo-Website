@@ -7,6 +7,8 @@ const bio = `# ${siteName}
 
 ${profile.role} at ${link(profile.employer, profile.employerUrl)} and member of ${link(profile.member, profile.memberUrl)}.
 
+${profile.writing}.
+
 ## Education and credentials
 
 - ${profile.degree}, ${profile.university} (${profile.subjects}).

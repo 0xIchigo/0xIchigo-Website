@@ -81,6 +81,12 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
               </svg>
               <span>{profile.certification} certified</span>
             </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m3 17 13.5-13.5a2.83 2.83 0 0 1 4 4L7 21l-5 1 1-5Zm11-11 4 4M12 21h10" />
+              </svg>
+              <span class="writing">{profile.writing}</span>
+            </li>
           </ul>
         </section>
         <section id="work" hidden={page.id !== "work"}>
@@ -517,6 +523,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
     color: #fffffff0;
   }
   .bio li { display: flex; gap: 13px; text-wrap: pretty; }
+  .bio .writing { text-wrap: balance; }
   .bio a {
     color: inherit;
     white-space: nowrap;
