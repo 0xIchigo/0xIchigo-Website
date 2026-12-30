@@ -1,0 +1,73 @@
+---
+import { profile, work } from "../lib/profile";
+import { absolute, imageUrl, posts, siteName, type Page } from "../lib/site";
+interface Props { page: Page }
+const { page } = Astro.props;
+const { post, title, description } = page;
+const canonical = absolute(page.path);
+const photo = imageUrl("../assets/remi.jpg");
+const image = post?.image ?? photo;
+const home = absolute("/");
+const person = {
+  "@type": "Person", "@id": absolute("/#person"), name: profile.name, alternateName: profile.handle,
+  url: home, image: photo, jobTitle: profile.role, sameAs: Object.values(profile.socials),
+  worksFor: { "@type": "Organization", name: profile.employer, url: profile.employerUrl },
+  memberOf: { "@type": "Organization", name: profile.member, url: profile.memberUrl },
+  alumniOf: { "@type": "CollegeOrUniversity", name: profile.university },
+  hasCredential: { "@type": "EducationalOccupationalCredential", name: profile.certification },
+};
+const author = { "@id": person["@id"] };
+const website = {
+  "@type": "WebSite", "@id": absolute("/#website"), name: siteName,
+  alternateName: profile.handle, url: home, publisher: author, inLanguage: "en",
+};
+const base = {
+  "@id": canonical + "#page", url: canonical, name: title, description, inLanguage: "en",
+  isPartOf: { "@id": website["@id"] },
+};
+const article = post && {
+  "@type": "BlogPosting", "@id": canonical + "#article", url: canonical,
+  mainEntityOfPage: { "@id": base["@id"] }, headline: post.title, description,
+  datePublished: post.date, dateModified: post.updated ?? post.date, image, author,
+  isPartOf: { "@type": "Blog", "@id": absolute("/blog/#page"), url: absolute("/blog/") },
+  inLanguage: "en",
+};
+const entity = post ? { "@type": "WebPage", ...base, mainEntity: { "@id": article?.["@id"] } }
+  : page.id === "about" ? { "@type": "ProfilePage", ...base, mainEntity: author }
+  : page.id === "blog" ? {
+    "@type": "Blog", ...base, author,
+    blogPost: posts.map(p => ({ "@type": "BlogPosting", "@id": absolute(p.path) + "#article",
+      url: absolute(p.path), headline: p.title, datePublished: p.date, image: p.image, author })),
+  } : {
+    "@type": "CollectionPage", ...base, about: author,
+    mainEntity: { "@type": "ItemList", itemListElement: work.map((item, i) => ({
+      "@type": "ListItem", position: i + 1, name: item.title, url: item.href,
+    })) },
+  };
+const json = JSON.stringify({
+  "@context": "https://schema.org", "@graph": [website, person, entity, article].filter(Boolean),
+}).replace(/</g, "\\u003c");
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={profile.name} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href={canonical} />
+<link rel="alternate" type="text/markdown" title="Markdown" href={page.markdown} />
+<link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<meta property="og:type" content={post ? "article" : page.id === "about" ? "profile" : "website"} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:image:alt" content={post ? `Cover of ${post.title}` : `${profile.name}’s avatar`} />
+{post && <meta property="article:published_time" content={post.date} />}
+{post?.updated && <meta property="article:modified_time" content={post.updated} />}
+<meta name="twitter:card" content={post ? "summary_large_image" : "summary"} />
+<meta name="twitter:creator" content={`@${profile.handle}`} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<script is:inline type="application/ld+json" set:html={json} />
