@@ -80,6 +80,12 @@ for (const path of urls) {
       const article = graph.find(n => n['@type'] === 'BlogPosting');
       assert.equal(article.author['@id'], person['@id']);
       assert.equal(article.url, canonical);
+      const minutes = article.timeRequired.match(/^PT([1-9]\d*)M$/)[1];
+      const label = minutes + ' min read';
+      const listing = read('/blog/index.html').split('href="' + path + '"').at(-1).split('</a>')[0];
+      const bar = html.match(/<div class="reader-bar"[^>]*>(.*?)<\/div>/s)[1];
+      assert.ok(listing.includes('>' + label + '<'));
+      assert.ok(bar.includes('>' + label + '<'));
       assert.ok(markdown.startsWith('# ' + article.headline));
       assert.ok(rss.includes('<link>' + canonical + '</link>'));
       assert.match(html, /<article[^>]*>.*<p>.*<\/article>/s);

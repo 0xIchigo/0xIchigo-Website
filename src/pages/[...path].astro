@@ -3,6 +3,7 @@ import { getImage } from "astro:assets";
 import remi from "../assets/remi.jpg";
 import Seo from "../components/Seo.astro";
 import ImageViewer from "../components/ImageViewer.astro";
+import PostMeta from "../components/PostMeta.astro";
 import { profile, work } from "../lib/profile";
 import { pages, posts, tabs, siteName, type Page } from "../lib/site";
 
@@ -17,9 +18,6 @@ const avatar = await getImage({ src: remi, width: 288, format: "webp", quality: 
 const { page } = Astro.props;
 const { post } = page;
 const external = { target: "_blank", rel: "noopener noreferrer" };
-const dateFormat = new Intl.DateTimeFormat("en-US", {
-  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
-});
 ---
 <!doctype html>
 <html lang="en">
@@ -141,7 +139,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
               <li>
                 <a href={post.path} data-post={post.slug}>
                   <span>{post.title}</span>
-                  <time datetime={post.date}>{dateFormat.format(new Date(post.date))}</time>
+                  <PostMeta post={post} />
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M9 5l7 7-7 7"/>
                   </svg>
@@ -158,7 +156,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
                   </svg>
                   Back to posts
                 </a>
-                <time datetime={post.date}>{dateFormat.format(new Date(post.date))}</time>
+                <PostMeta post={post} />
               </div>
               <article tabindex="0" aria-label={post.title}>
                 <h1>{post.title}</h1>
@@ -408,7 +406,6 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
     min-height: 54px;
     color: #fffffff0;
   }
-  #blog time { color: #ffffffbf; font-size: 14px; }
   .posts svg { width: 16px; height: 16px; }
   .posts a:hover, .back:hover { color: #ddfc99; }
   /* Let the list keep its intrinsic height under the reader. Only the
@@ -639,7 +636,6 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
     .tabs a { font-size: 13px; }
     .posts a { grid-template-columns: 1fr auto; gap: 4px 8px; padding: 12px 0; }
     .posts svg { grid-column: 2; grid-row: 1 / 3; }
-    .posts time { grid-column: 1; }
   }
   @media (max-width: 380px) {
     .work-link { gap: 7px; }

@@ -29,6 +29,7 @@ const article = post && {
   "@type": "BlogPosting", "@id": canonical + "#article", url: canonical,
   mainEntityOfPage: { "@id": base["@id"] }, headline: post.title, description,
   datePublished: post.date, dateModified: post.updated ?? post.date, image, author,
+  timeRequired: `PT${post.readingMinutes}M`,
   isPartOf: { "@type": "Blog", "@id": absolute("/blog/#page"), url: absolute("/blog/") },
   inLanguage: "en",
 };

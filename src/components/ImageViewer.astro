@@ -28,29 +28,34 @@
 
 <style>
   :global(html:has(#image-viewer[open])) { overflow: hidden; }
+  :global(body:has(#image-viewer[open]) main) { opacity: 0; }
   dialog {
+    --inset: clamp(12px, 2vw, 20px);
     position: fixed;
     inset: 0;
-    margin: 0;
-    padding: max(10px, env(safe-area-inset-top)) clamp(12px, 3vw, 40px) max(16px, env(safe-area-inset-bottom));
-    width: 100%;
-    max-width: none;
-    height: 100%;
-    max-height: none;
-    border: 0;
-    background: transparent;
+    margin: auto;
+    padding: var(--inset);
+    width: min(936px, 100vw - 2 * var(--inset));
+    max-width: max(540px, 86vw);
+    max-height: calc(100dvh - 2 * var(--inset));
+    border: 1px solid #ffffff40;
+    border-radius: 16px;
+    background: rgb(36 43 49 / 78%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 64px #060d0652;
     color: #fafbf7;
     font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     overflow: hidden;
   }
-  dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; }
-  dialog::backdrop { background: rgb(10 14 18 / 94%); }
+  dialog[open] { display: flex; flex-direction: column; gap: 14px; }
+  dialog::backdrop { background: rgb(10 14 18 / 20%); }
   .tools, .group, button { display: flex; align-items: center; }
   .tools { justify-content: space-between; font-variant-numeric: tabular-nums; }
-  .group { gap: 6px; }
+  .group { gap: 10px; }
   button {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     border: 1px solid #ffffff35;
     color: inherit;
@@ -62,21 +67,36 @@
   button:hover { background: #ffffff15; color: #ddfc99; }
   :focus-visible { outline: 2px solid #ddfc99; outline-offset: 2px; }
   svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .stage { overflow: auto; overscroll-behavior: contain; display: flex; container-type: size; }
-  img { display: block; margin: auto; flex: none; width: min(100%, calc(100cqh * var(--ratio))); height: auto; cursor: zoom-in; }
+  .stage {
+    width: 100%;
+    aspect-ratio: var(--ratio);
+    min-height: 0;
+    border-radius: 8px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    container-type: size;
+  }
+  img { display: block; margin: auto; flex: none; width: min(100%, calc(100cqh * var(--ratio))); height: auto; border-radius: inherit; cursor: zoom-in; }
   .zoomed img { width: var(--zoom-width); height: auto; cursor: grab; }
   .zoomed img:active { cursor: grabbing; }
   .caption {
     text-align: center;
     max-width: 70ch;
-    justify-self: center;
-    color: #ffffffce;
+    align-self: center;
+    flex: none;
+    color: #ffffffe0;
     text-wrap: balance;
     max-height: 15dvh;
     overflow: auto;
   }
+  .caption:empty { display: none; }
+  @media (max-width: 540px) {
+    dialog[open] { gap: 10px; }
+    .caption { font-size: 14px; }
+  }
   @media (max-height: 440px) {
-    dialog[open] { gap: 4px; padding-block: 5px; }
+    dialog[open] { --inset: 10px; gap: 6px; }
     .caption { font-size: 13px; }
   }
 </style>

@@ -41,7 +41,7 @@ function show(position: number) {
   caption.textContent = image.alt;
   const width = image.naturalWidth || Number(image.getAttribute("width"));
   const height = image.naturalHeight || Number(image.getAttribute("height"));
-  picture.style.setProperty("--ratio", String(width / height || 1));
+  viewer.style.setProperty("--ratio", String(width && height ? width / height : 1));
   picture.alt = image.alt || image.closest("article")!.getAttribute("aria-label") + " cover";
   picture.src = location.protocol !== "file:" && image.dataset.full
     ? image.dataset.full : image.currentSrc || image.src;
@@ -97,7 +97,11 @@ picture.addEventListener("pointerdown", event => {
 picture.onclick = event => { if (!dragged) toggleZoom(event); };
 viewer.querySelector<HTMLButtonElement>("[data-close]")!.onclick = () => viewer.close();
 viewer.addEventListener("click", event => {
-  if (event.target === viewer || event.target === stage) viewer.close();
+  if (event.target !== viewer) return;
+  const { left, right, top, bottom } = viewer.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+    viewer.close();
+  }
 });
 viewer.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;

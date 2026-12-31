@@ -21,6 +21,16 @@ export function imageUrl(path: string) {
   return absolute("/media/" + filename);
 }
 
+// Estimate from the prose at build time. Count link labels, excluding URLs and image descriptions.
+function estimateMinutes(markdown: string) {
+  const words = markdown
+    .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/https?:\/\/\S+/g, " ")
+    .match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu);
+  return Math.max(1, Math.ceil((words?.length ?? 0) / 220));
+}
+
 export const posts = Object.entries(sources).map(([filename, source]) => {
   const slug = filename.split("/").pop()!.replace(/\.md$/, "");
   const { title, description, date, updated } = source.frontmatter;
@@ -31,6 +41,7 @@ export const posts = Object.entries(sources).map(([filename, source]) => {
   const cover = content.match(/^!\[[^\]]*\]\((\.\.\/assets\/[^)]+)\)/m)?.[1];
   return {
     slug, title, description, date, updated, content, Content: source.Content,
+    readingMinutes: estimateMinutes(content),
     path: `/posts/${slug}/`, markdown: `/posts/${slug}.md`,
     image: imageUrl(cover ?? "../assets/remi.jpg"),
   };
