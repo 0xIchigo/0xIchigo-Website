@@ -1,3 +1,5 @@
+import { prepareImages } from "./images";
+
 // Every link has a static destination. Enhance navigation without restarting the scene.
 const list = document.querySelector<HTMLElement>(".tabs")!;
 const card = document.querySelector("main")!;
@@ -74,7 +76,9 @@ function render(link: HTMLAnchorElement) {
   blog.querySelector(".reader[data-current]")?.removeAttribute("data-current");
   if (reader) {
     reader.setAttribute("data-current", "");
-    reader.querySelector("article")!.scrollTop = 0;
+    const article = reader.querySelector("article")!;
+    prepareImages(article);
+    article.scrollTop = 0;
     if (previous) reader.querySelector("a")!.focus({ preventScroll: true });
   } else if (previous?.dataset.post && link === blogTab) {
     previous.focus({ preventScroll: true });

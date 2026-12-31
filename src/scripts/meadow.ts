@@ -2,7 +2,8 @@ import type { State, Status } from "./engine";
 
 let canvas = document.querySelector("canvas")!;
 const coast = document.querySelector<HTMLImageElement>(".coast")!;
-const button = document.querySelector("button")!;
+const button = document.querySelector<HTMLButtonElement>("footer button")!;
+const viewer = document.querySelector<HTMLDialogElement>("#image-viewer")!;
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let paused = motion.matches;
 let update: ((state: State) => void) | undefined;
@@ -13,7 +14,7 @@ function state(): State {
   return {
     view: { width, height, dpr: devicePixelRatio, crop: width/image.width,
       left: -image.left/image.width, horizon: .575*image.height/height },
-    paused, hidden: document.hidden,
+    paused, hidden: document.hidden || viewer.open,
   };
 }
 
@@ -34,6 +35,7 @@ function display(status: Status) {
 button.addEventListener("click", () => { paused = !paused; sync(); });
 motion.addEventListener("change", () => { paused = motion.matches; sync(); });
 document.addEventListener("visibilitychange", sync);
+viewer.addEventListener("toggle", sync);
 let resize = 0;
 window.addEventListener("resize", () => {
   cancelAnimationFrame(resize);

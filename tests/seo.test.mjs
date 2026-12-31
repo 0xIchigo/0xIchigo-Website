@@ -89,3 +89,33 @@ for (const path of urls) {
     }
   });
 }
+
+test('outbound links open independently while site navigation stays in the card', () => {
+  for (const path of urls) {
+    const html = read(path + 'index.html');
+    for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)) {
+      const url = new URL(href, origin);
+      if (url.origin === origin) {
+        assert.doesNotMatch(tag, /target="_blank"/);
+      } else {
+        assert.match(tag, /target="_blank"/);
+        assert.match(tag, /rel="noopener noreferrer"/);
+      }
+    }
+  }
+});
+
+test('each post image has an optimized preview and an available original', () => {
+  for (const slug of posts) {
+    const html = read('/posts/' + slug + '/index.html');
+    assert.equal(html.match(/<dialog id="image-viewer"/g)?.length, 1);
+    const article = html.match(/<article\b[^>]*>(.*?)<\/article>/s)[1];
+    for (const [tag] of article.matchAll(/<img\b[^>]*>/g)) {
+      const src = tag.match(/\bsrc="([^"]+)"/)[1];
+      if (!src.startsWith('/_astro/')) continue;
+      const original = tag.match(/data-full="(\/media\/[^"]+)"/)?.[1];
+      assert.ok(original && existsSync('dist' + original), tag);
+      assert.ok(existsSync('dist' + src), src);
+    }
+  }
+});

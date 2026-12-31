@@ -1,0 +1,82 @@
+<dialog id="image-viewer" aria-label="Article images">
+  <div class="tools">
+    <div class="group">
+      <button type="button" data-prev aria-label="Previous image" title="Previous image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <span data-count aria-live="polite" aria-atomic="true"></span>
+      <button type="button" data-next aria-label="Next image" title="Next image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="group">
+      <button type="button" data-zoom aria-label="Zoom in" title="Zoom in">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/>
+        </svg>
+      </button>
+      <button type="button" data-close autofocus aria-label="Close image" title="Close image (Esc)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="stage" tabindex="0" role="region" aria-label="Image preview">
+    <img alt="" draggable="false" />
+  </div>
+  <div class="caption"></div>
+</dialog>
+
+<style>
+  :global(html:has(#image-viewer[open])) { overflow: hidden; }
+  dialog {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    padding: max(10px, env(safe-area-inset-top)) clamp(12px, 3vw, 40px) max(16px, env(safe-area-inset-bottom));
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    border: 0;
+    background: transparent;
+    color: #fafbf7;
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+  }
+  dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; }
+  dialog::backdrop { background: rgb(10 14 18 / 94%); }
+  .tools, .group, button { display: flex; align-items: center; }
+  .tools { justify-content: space-between; font-variant-numeric: tabular-nums; }
+  .group { gap: 6px; }
+  button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #ffffff35;
+    color: inherit;
+    background: #ffffff09;
+    justify-content: center;
+    cursor: pointer;
+  }
+  button[hidden], .zoomed .plus { display: none; }
+  button:hover { background: #ffffff15; color: #ddfc99; }
+  :focus-visible { outline: 2px solid #ddfc99; outline-offset: 2px; }
+  svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .stage { overflow: auto; overscroll-behavior: contain; display: flex; container-type: size; }
+  img { display: block; margin: auto; flex: none; width: min(100%, calc(100cqh * var(--ratio))); height: auto; cursor: zoom-in; }
+  .zoomed img { width: var(--zoom-width); height: auto; cursor: grab; }
+  .zoomed img:active { cursor: grabbing; }
+  .caption {
+    text-align: center;
+    max-width: 70ch;
+    justify-self: center;
+    color: #ffffffce;
+    text-wrap: balance;
+    max-height: 15dvh;
+    overflow: auto;
+  }
+  @media (max-height: 440px) {
+    dialog[open] { gap: 4px; padding-block: 5px; }
+    .caption { font-size: 13px; }
+  }
+</style>
