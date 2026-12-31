@@ -9,6 +9,7 @@ const next = viewer.querySelector<HTMLButtonElement>("[data-next]")!;
 const zoom = viewer.querySelector<HTMLButtonElement>("[data-zoom]")!;
 let images: HTMLImageElement[] = [];
 let picture = imageTemplate;
+let zoomAnimation: Animation | undefined;
 let index = 0;
 let request = 0;
 
@@ -95,6 +96,8 @@ function crossfade(incoming: HTMLImageElement) {
 }
 
 function fit() {
+  zoomAnimation?.cancel();
+  zoomAnimation = undefined;
   viewer.classList.remove("zoomed");
   stage.scrollTo(0, 0);
   zoom.title = "Zoom in";
@@ -102,17 +105,32 @@ function fit() {
 }
 
 function toggleZoom(event?: MouseEvent) {
-  if (viewer.classList.contains("zoomed")) return fit();
-  if (stage.childElementCount > 1) stage.replaceChildren(picture);
-  const rect = picture.getBoundingClientRect();
-  if (!rect.width) return;
-  const x = event?.detail ? (event.clientX - rect.left) / rect.width : 0.5;
-  const y = event?.detail ? (event.clientY - rect.top) / rect.height : 0.5;
-  viewer.style.setProperty("--zoom-width", Math.max(rect.width * 2, picture.naturalWidth) + "px");
-  viewer.classList.add("zoomed");
-  stage.scrollTo(x * picture.offsetWidth - stage.clientWidth / 2, y * picture.offsetHeight - stage.clientHeight / 2);
-  zoom.title = "Zoom out";
-  zoom.setAttribute("aria-label", zoom.title);
+  // Measure before cancelling so a second click reverses from the visible frame.
+  const before = picture.getBoundingClientRect();
+  if (!before.width || !before.height) return;
+  if (viewer.classList.contains("zoomed")) {
+    fit();
+  } else {
+    zoomAnimation?.cancel();
+    if (stage.childElementCount > 1) stage.replaceChildren(picture);
+    const x = event?.detail ? (event.clientX - before.left) / before.width : 0.5;
+    const y = event?.detail ? (event.clientY - before.top) / before.height : 0.5;
+    viewer.style.setProperty("--zoom-width", Math.max(picture.offsetWidth * 2, picture.naturalWidth) + "px");
+    viewer.classList.add("zoomed");
+    stage.scrollTo(x * picture.offsetWidth - stage.clientWidth / 2, y * picture.offsetHeight - stage.clientHeight / 2);
+    zoom.title = "Zoom out";
+    zoom.setAttribute("aria-label", zoom.title);
+  }
+
+  // Set the scrollable layout once, then animate just the image transform.
+  if (!motion.matches) return;
+  const after = picture.getBoundingClientRect();
+  const dx = before.left - after.left;
+  const dy = before.top - after.top;
+  zoomAnimation = picture.animate([
+    { transform: `translate(${dx}px, ${dy}px) scale(${before.width / after.width})` },
+    { transform: "none" },
+  ], { duration: 240, easing: "cubic-bezier(.22, .75, .25, 1)" });
 }
 
 previous.onclick = () => show(index - 1);
@@ -172,6 +190,7 @@ viewer.addEventListener("keydown", event => {
 });
 viewer.addEventListener("close", () => {
   if (viewer.open) return;
+  fit();
   images = [];
   stage.replaceChildren(picture);
   picture.removeAttribute("src");

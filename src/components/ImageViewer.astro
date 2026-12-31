@@ -89,7 +89,16 @@
     display: flex;
     container-type: size;
   }
-  img { display: block; margin: auto; flex: none; width: min(100%, calc(100cqh * var(--ratio))); height: auto; border-radius: inherit; cursor: zoom-in; }
+  img {
+    display: block;
+    margin: auto;
+    flex: none;
+    width: min(100%, calc(100cqh * var(--ratio)));
+    height: auto;
+    border-radius: inherit;
+    cursor: zoom-in;
+    transform-origin: top left;
+  }
   .stage img[aria-hidden] { position: absolute; pointer-events: none; opacity: 0; }
   .zoomed .stage { overflow: auto; }
   .zoomed img { width: var(--zoom-width); height: auto; cursor: grab; }
