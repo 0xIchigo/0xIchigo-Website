@@ -11,7 +11,7 @@ const bio = `# ${siteName}
 
 ${profile.role} at ${link(profile.employer, profile.employerUrl)} and member of ${link(profile.member, profile.memberUrl)}.
 
-I ${link("write", "/blog/")} ${profile.writingTopic}.${book ? `\n\nCurrently reading ${book}${byline}` : ""}
+I ${link("write", "/blog/")} ${profile.writingTopic}.${book ? `\n\nCurrently reading *${book}*${byline}` : ""}
 
 ## Education and credentials
 

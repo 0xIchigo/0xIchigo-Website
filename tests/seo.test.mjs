@@ -29,10 +29,12 @@ test('the reading entry follows reading.txt in HTML and Markdown', () => {
     const label = url ? `[${title}](${new URL(url).href})` : title;
     const byline = author ? ` by ${author}` : '';
     assert.equal(md.replace(/\\([\\[\]])/g, '$1').split('\n').find(line => line.startsWith('Currently reading ')),
-      `Currently reading ${label}${byline}`);
-    const text = html.match(/Currently reading ([\s\S]*?)<\/span>/)[1].replace(/<[^>]*>/g, '');
-    assert.equal(text.replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>'), title + byline);
-    assert.equal(/Currently reading\s*<a /.test(html), Boolean(url));
+      `Currently reading *${label}*${byline}`);
+    const plainText = value => value.replace(/<[^>]*>/g, '').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+    assert.equal(plainText(html.match(/Currently reading ([\s\S]*?)<\/span>/)[1]), title + byline);
+    const citation = html.match(/Currently reading <cite\b[^>]*>(.*?)<\/cite>/)[1];
+    assert.equal(citation.startsWith('<a '), Boolean(url));
+    assert.equal(plainText(citation), title);
   }
 });
 
