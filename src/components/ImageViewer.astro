@@ -48,7 +48,11 @@
     overflow: hidden;
   }
   dialog[open] { display: flex; flex-direction: column; gap: 14px; }
-  dialog::backdrop { background: rgb(10 14 18 / 20%); }
+  dialog::backdrop {
+    background: rgb(10 14 18 / 20%);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
   @media (prefers-reduced-motion: no-preference) {
     dialog, dialog::backdrop { transition: opacity 200ms ease-out; }
     dialog.closing, dialog.closing::backdrop { opacity: 0; transition-duration: 150ms; }
