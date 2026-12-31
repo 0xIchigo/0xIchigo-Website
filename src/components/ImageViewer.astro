@@ -28,7 +28,6 @@
 
 <style>
   :global(html:has(#image-viewer[open])) { overflow: hidden; }
-  :global(body:has(#image-viewer[open]:not(.closing)) main) { opacity: 0; }
   dialog {
     --inset: clamp(12px, 2vw, 20px);
     position: fixed;
@@ -51,8 +50,6 @@
   dialog[open] { display: flex; flex-direction: column; gap: 14px; }
   dialog::backdrop { background: rgb(10 14 18 / 20%); }
   @media (prefers-reduced-motion: no-preference) {
-    :global(main) { transition: opacity 180ms ease-out; }
-    :global(body:has(#image-viewer[open]:not(.closing)) main) { transition-duration: 140ms; }
     dialog, dialog::backdrop { transition: opacity 200ms ease-out; }
     dialog.closing, dialog.closing::backdrop { opacity: 0; transition-duration: 150ms; }
     @starting-style {
