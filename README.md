@@ -14,11 +14,9 @@ The author and link are optional. You can also use just a title, put a link dire
 
 ## Music player
 
-Run `npm run dev`, open Music next to the wind control and choose local MP3s to try a playlist in your browser. These files stay on your device and the selection clears on reload.
+The playlist in `src/lib/playlist.ts` sets the track order, display titles and SoundCloud links. For each recording you want to publish, add the corresponding `<slug>.mp3` to `public/music/`. For example, Mutual Butterflies uses `luv.mp3`. Every file in `public/` is publicly accessible after deployment.
 
-To publish a playlist, add MP3s you can publicly distribute to `public/music/`. Every file in that folder will be public. Name each track `01 - Artist - Title.mp3`, `02 - Artist - Title.mp3` and so on. The build sorts tracks by filename and the player displays the title and artist. It stays hidden on the public site when the folder contains no MP3s.
-
-Visitors start playback with Play. The playlist loops and keeps playing as they switch tabs and open posts. The music button expands the seek, volume and track controls.
+Astro includes only listed tracks with a matching nonempty file. Without any matching tracks, the site omits the player. Visitors start playback with Play. The playlist loops across tabs and posts, and the arrow beside each title opens the original SoundCloud page in a new tab.
 
 ## Development
 

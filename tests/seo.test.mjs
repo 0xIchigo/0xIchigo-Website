@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import config from '../astro.config.mjs';
+import { playlist, soundCloud } from '../src/lib/playlist.ts';
 
 const origin = new URL(config.site).origin;
 const read = path => readFileSync('dist' + path, 'utf8');
@@ -12,19 +13,34 @@ const combined = read('/llms-full.txt');
 const sitemap = read('/sitemap.xml');
 const rss = read('/rss.xml');
 
-test('the player lists only the published MP3s and starts without autoplay or audio preloading', () => {
-  const files = readdirSync('public/music', { withFileTypes: true })
-    .filter(file => file.isFile() && !file.name.startsWith('.') && /\.mp3$/i.test(file.name));
+test('music only appears for published tracks and never offers a local file picker', () => {
+  const published = playlist.filter(({slug}) => statSync('public/music/' + slug + '.mp3', {throwIfNoEntry: false})?.size);
   for (const path of urls) {
     const html = read(path + 'index.html');
+    assert.doesNotMatch(html, /<input[^>]*type=["']?file|Choose local MP3s/i);
+    assert.ok(html.includes('data-scene'));
+    if (!published.length) {
+      assert.doesNotMatch(html, /data-player|<audio\b|soundcloud\.com\/prodichigo/);
+      continue;
+    }
     const audio = html.match(/<audio\b[^>]*>/g);
     assert.equal(audio?.length, 1);
     assert.match(audio[0], /preload="none"/);
     assert.doesNotMatch(audio[0], /autoplay|\bsrc=/);
-    assert.ok(html.includes('data-scene'));
-    const playlist = html.match(/data-tracks="([^"]*)"/)[1];
-    assert.equal(playlist === '[]', files.length === 0);
-    for (const file of files) assert.ok(existsSync('dist/music/' + file.name));
+    const menu = html.match(/<ol class="songs".*?<\/ol>/s)[0];
+    assert.deepEqual([...menu.matchAll(/data-song="([^"]+)"/g)].map(m => m[1]), published.map(s => s.slug));
+    for (const {slug} of published) {
+      assert.ok(menu.includes('href="' + soundCloud + '/' + slug + '"'));
+      assert.ok(existsSync('dist/music/' + slug + '.mp3'));
+    }
+  }
+});
+
+test('playlist identifiers are unique, safe filenames', () => {
+  assert.equal(new Set(playlist.map(song => song.slug)).size, playlist.length);
+  for (const { slug, title } of playlist) {
+    assert.match(slug, /^[a-z0-9-]+$/);
+    assert.ok(title.trim());
   }
 });
 

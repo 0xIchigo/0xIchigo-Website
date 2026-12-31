@@ -1,23 +1,8 @@
-type Track = { title: string; artist: string; src: string };
-
-function track(name: string, src: string): Track {
-  const label = name.replace(/\.mp3$/i, "").replace(/^\d+\s*[-.]\s+/, "");
-  const parts = label.split(" - ");
-  const artist = parts.length > 1 ? parts.shift()! : "";
-  return { artist, title: parts.join(" - "), src };
-}
-
 function time(seconds: number) {
   return Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
 }
 
 function setup(root: HTMLElement) {
-  const offline = location.protocol === "file:";
-  const names: string[] = JSON.parse(root.dataset.tracks!);
-  let tracks = offline ? [] : names.map(name => track(name, "/music/" + encodeURIComponent(name)));
-  const local = offline || import.meta.env.DEV;
-  if (!tracks.length && !local) return;
-
   const audio = root.querySelector("audio")!;
   const controls = root.querySelector<HTMLElement>("#music-panel")!;
   const expand = root.querySelector<HTMLButtonElement>("[data-expand]")!;
@@ -31,7 +16,7 @@ function setup(root: HTMLElement) {
   const elapsed = root.querySelector<HTMLElement>("[data-current]")!;
   const duration = root.querySelector<HTMLElement>("[data-duration]")!;
   const error = root.querySelector<HTMLElement>("[data-error]")!;
-  const files = root.querySelector<HTMLInputElement>("input[type=file]")!;
+  const songs = [...root.querySelectorAll<HTMLButtonElement>("[data-song]")];
   let index = 0;
 
   function panel(open: boolean) {
@@ -55,7 +40,7 @@ function setup(root: HTMLElement) {
   function updatePlay() {
     const playing = !audio.paused && !audio.error;
     root.classList.toggle("playing", playing);
-    label.textContent = playing ? tracks[index]!.title : "Music";
+    label.textContent = playing ? songs[index]!.textContent : "Music";
     for (const button of playButtons) {
       button.title = playing ? "Pause music" : "Play music";
       button.setAttribute("aria-label", button.title);
@@ -72,14 +57,16 @@ function setup(root: HTMLElement) {
   }
 
   function select(position: number) {
-    index = tracks.length ? (position + tracks.length) % tracks.length : 0;
-    const song = tracks[index];
-    root.querySelector<HTMLElement>("[data-title]")!.textContent = song?.title ?? "Choose your music";
-    root.querySelector<HTMLElement>("[data-artist]")!.textContent = song?.artist ?? "Local preview";
-    root.querySelector<HTMLElement>("[data-number]")!.textContent = tracks.length > 1 ? (index + 1) + "/" + tracks.length : "";
-    previous.hidden = next.hidden = tracks.length < 2;
-    expand.title = song ? [song.artist, song.title].filter(Boolean).join(" — ") : "Music player";
-    if (song) audio.src = song.src;
+    index = (position + songs.length) % songs.length;
+    const song = songs[index]!;
+    for (const button of songs) {
+      if (song === button) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    }
+    root.querySelector<HTMLElement>("[data-title]")!.textContent = song.textContent;
+    root.querySelector<HTMLElement>("[data-number]")!.textContent = songs.length > 1 ? (index + 1) + "/" + songs.length : "";
+    expand.title = "prodichigo — " + song.textContent;
+    audio.src = "/music/" + encodeURIComponent(song.dataset.song!) + ".mp3";
     error.textContent = "";
     updateTime();
     updatePlay();
@@ -91,11 +78,6 @@ function setup(root: HTMLElement) {
     panel(true);
   }
   async function play() {
-    if (!tracks.length) {
-      panel(true);
-      files.click();
-      return;
-    }
     error.textContent = "";
     if (audio.error) audio.load();
     try {
@@ -138,22 +120,16 @@ function setup(root: HTMLElement) {
   volume.hidden = audio.volume === 1;
   updateVolume();
 
-  if (local) {
-    root.querySelector<HTMLElement>(".local")!.hidden = false;
-    files.onchange = () => {
-      const selection = Array.from(files.files ?? []);
-      if (!selection.length) return;
-      audio.pause();
-      for (const item of tracks) if (item.src.startsWith("blob:")) URL.revokeObjectURL(item.src);
-      tracks = selection.map(file => track(file.name, URL.createObjectURL(file)));
-      files.value = "";
-      select(0);
+  previous.hidden = next.hidden = songs.length < 2;
+  songs.forEach((button, position) => {
+    button.onclick = () => {
+      if (position !== index) select(position);
       void play();
     };
-  }
+  });
   select(0);
   root.hidden = false;
 }
 
 const player = document.querySelector<HTMLElement>("[data-player]");
-if (player) setup(player);
+if (player && location.protocol !== "file:") setup(player);
