@@ -18,15 +18,21 @@ test('the writing link opens the blog from the HTML and Markdown bios', () => {
 });
 
 test('the reading entry follows reading.txt in HTML and Markdown', () => {
-  const [title, url] = readFileSync('reading.txt', 'utf8').split(/\r?\n/).map(line => line.trim());
+  const [title, ...fields] = readFileSync('reading.txt', 'utf8').split(/\r?\n/).map(line => line.trim());
+  const url = fields.find(field => /^https?:\/\//i.test(field));
+  const author = fields.find(field => field && field !== url);
   const html = read('/index.html');
   const md = read('/about.md');
   assert.equal(html.includes('Currently reading '), Boolean(title));
   assert.equal(md.includes('Currently reading '), Boolean(title));
   if (title) {
-    assert.ok(md.replace(/\\([\\[\]])/g, '$1').includes(title));
+    const label = url ? `[${title}](${new URL(url).href})` : title;
+    const byline = author ? ` by ${author}` : '';
+    assert.equal(md.replace(/\\([\\[\]])/g, '$1').split('\n').find(line => line.startsWith('Currently reading ')),
+      `Currently reading ${label}${byline}`);
+    const text = html.match(/Currently reading ([\s\S]*?)<\/span>/)[1].replace(/<[^>]*>/g, '');
+    assert.equal(text.replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>'), title + byline);
     assert.equal(/Currently reading\s*<a /.test(html), Boolean(url));
-    if (url) assert.ok(md.includes('](' + new URL(url).href + ')'));
   }
 });
 

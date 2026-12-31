@@ -4,7 +4,13 @@ A static Astro profile, portfolio and blog.
 
 ## Update the book
 
-[Edit reading.txt on GitHub](https://github.com/0xIchigo/0xIchigo-Website/edit/main/reading.txt). Replace the file with the book title on line 1 and an optional full URL on line 2. Use just the title for plain text, or leave the file empty to hide the bullet. Commit to `main` and Vercel will update the site and Markdown profile automatically.
+[Edit reading.txt on GitHub](https://github.com/0xIchigo/0xIchigo-Website/edit/main/reading.txt) and replace its contents with one item per line.
+
+1. Book title
+2. Author's name, without “by”
+3. Full link to the book
+
+The author and link are optional. You can also use just a title, put a link directly below the title, or leave the file empty to hide the bullet. Commit to `main` and Vercel will update the site and Markdown profile automatically.
 
 ## Development
 

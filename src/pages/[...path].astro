@@ -94,7 +94,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
                 </svg>
                 <span class="reading">Currently reading {profile.book.url
                   ? <a href={profile.book.url}>{profile.book.title}</a>
-                  : profile.book.title}</span>
+                  : profile.book.title}{profile.book.author && <> <span>by {profile.book.author}</span></>}</span>
               </li>
             )}
           </ul>
@@ -542,7 +542,8 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
     text-decoration-color: #ffffff80;
   }
   .bio a:hover, .bio a:focus-visible { color: #ddfc99; text-decoration-color: currentColor; }
-  .reading { min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
+  .reading { min-width: 0; overflow-wrap: anywhere; }
+  .reading > :is(a, span) { display: inline-block; max-width: 100%; vertical-align: top; }
   .bio .reading a { white-space: normal; }
   .school { white-space: nowrap; }
   .bio small { display: block; margin-top: 2px; font-size: .91em; color: #ffffffce; text-wrap: balance; }

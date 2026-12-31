@@ -1,8 +1,12 @@
 import reading from "../../reading.txt?raw";
 
-const [title = "", url = ""] = reading.split(/\r?\n/).map(line => line.trim());
+const [title = "", second = "", third = ""] = reading.split(/\r?\n/).map(line => line.trim());
+// Keep supporting the original title + URL format.
+const linkOnly = !third && /^https?:\/\//i.test(second);
+const author = linkOnly ? "" : second;
+const url = linkOnly ? second : third;
 if (url && (!URL.canParse(url) || !/^https?:\/\//i.test(url))) {
-  throw new Error("Use a full web address on line 2 of reading.txt or leave it blank.");
+  throw new Error("Use a full web address on line 3 of reading.txt or leave it blank.");
 }
 
 export const profile = {
@@ -18,7 +22,7 @@ export const profile = {
   subjects: "History and Criminology & Sociolegal Studies",
   certification: "CompTIA Network+",
   writingTopic: "cultural theory for the post-Twitter brain",
-  book: { title, url },
+  book: { title, author, url },
   socials: {
     GitHub: "https://github.com/0xIchigo",
     X: "https://x.com/0xIchigo",
