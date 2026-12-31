@@ -1,13 +1,16 @@
 const viewer = document.querySelector<HTMLDialogElement>("#image-viewer")!;
 const stage = viewer.querySelector<HTMLElement>(".stage")!;
-const picture = viewer.querySelector("img")!;
+const imageTemplate = viewer.querySelector("img")!;
+const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 const caption = viewer.querySelector<HTMLElement>(".caption")!;
 const count = viewer.querySelector<HTMLElement>("[data-count]")!;
 const previous = viewer.querySelector<HTMLButtonElement>("[data-prev]")!;
 const next = viewer.querySelector<HTMLButtonElement>("[data-next]")!;
 const zoom = viewer.querySelector<HTMLButtonElement>("[data-zoom]")!;
 let images: HTMLImageElement[] = [];
+let picture = imageTemplate;
 let index = 0;
+let request = 0;
 
 // Readers can be present on first load or fetched later by the tab navigation.
 export function prepareImages(article: HTMLElement) {
@@ -32,27 +35,64 @@ export function prepareImages(article: HTMLElement) {
   });
 }
 
-function show(position: number) {
+async function show(position: number) {
+  if (viewer.classList.contains("closing")) return;
+  const id = ++request;
   index = (position + images.length) % images.length;
   const image = images[index]!;
+  const incoming = imageTemplate.cloneNode() as HTMLImageElement;
+  const title = image.closest("article")!.getAttribute("aria-label");
+  incoming.alt = image.alt || title + " cover";
+  const fallback = image.currentSrc || image.src;
+  incoming.src = location.protocol !== "file:" && image.dataset.full ? image.dataset.full : fallback;
+
+  // Open immediately, but keep the current slide until its replacement is decoded.
+  const switching = viewer.open;
+  if (switching) {
+    try {
+      await incoming.decode();
+    } catch {
+      if (id !== request) return;
+      incoming.src = fallback;
+      await incoming.decode().catch(() => {}); // Leave the alt text if both versions fail.
+    }
+    if (id !== request) return;
+  } else {
+    incoming.onerror = () => {
+      if (incoming.src !== fallback) incoming.src = fallback;
+    };
+  }
+
+  const width = incoming.naturalWidth || image.naturalWidth || Number(image.getAttribute("width"));
+  const height = incoming.naturalHeight || image.naturalHeight || Number(image.getAttribute("height"));
+  incoming.style.setProperty("--ratio", String(width && height ? width / height : 1));
+  if (switching && motion.matches) crossfade(incoming);
+  else stage.replaceChildren(incoming);
+  picture = incoming;
   fit();
   previous.hidden = next.hidden = images.length < 2;
   count.textContent = images.length > 1 ? (index + 1) + " / " + images.length : "Cover image";
-  const title = image.closest("article")!.getAttribute("aria-label");
   caption.textContent = image.alt || title;
-  const width = image.naturalWidth || Number(image.getAttribute("width"));
-  const height = image.naturalHeight || Number(image.getAttribute("height"));
-  picture.style.setProperty("--ratio", String(width && height ? width / height : 1));
-  picture.alt = image.alt || title + " cover";
-  picture.src = location.protocol !== "file:" && image.dataset.full
-    ? image.dataset.full : image.currentSrc || image.src;
 }
 
-// Keep the optimized inline image available if an original cannot be fetched.
-picture.addEventListener("error", () => {
-  const fallback = images[index]?.src;
-  if (fallback && picture.src !== fallback) picture.src = fallback;
-});
+function crossfade(incoming: HTMLImageElement) {
+  const outgoing = picture;
+  // Freeze the old image where it was, even when the reader zoomed and panned.
+  const rect = outgoing.getBoundingClientRect();
+  const frame = stage.getBoundingClientRect();
+  const opacity = getComputedStyle(outgoing).opacity;
+  outgoing.style.width = rect.width + "px";
+  outgoing.style.left = rect.left - frame.left + "px";
+  outgoing.style.top = rect.top - frame.top + "px";
+  outgoing.setAttribute("aria-hidden", "true");
+  stage.append(incoming);
+  const timing = { duration: 180, easing: "ease-in-out" };
+  // Let interrupted fades finish independently so rapid clicks never clear the frame.
+  const fade = outgoing.animate([{ opacity }, { opacity: 0 }], timing);
+  fade.onfinish = () => outgoing.remove();
+  incoming.animate([{ opacity: 0 }, { opacity: 1 }], timing);
+  caption.animate([{ opacity: 0 }, { opacity: 1 }], timing);
+}
 
 function fit() {
   viewer.classList.remove("zoomed");
@@ -63,6 +103,7 @@ function fit() {
 
 function toggleZoom(event?: MouseEvent) {
   if (viewer.classList.contains("zoomed")) return fit();
+  if (stage.childElementCount > 1) stage.replaceChildren(picture);
   const rect = picture.getBoundingClientRect();
   if (!rect.width) return;
   const x = event?.detail ? (event.clientX - rect.left) / rect.width : 0.5;
@@ -79,12 +120,14 @@ next.onclick = () => show(index + 1);
 zoom.onclick = () => toggleZoom();
 // Touch devices use native scrolling. A mouse can drag the zoomed image.
 let dragged = false;
-picture.addEventListener("pointerdown", event => {
+stage.addEventListener("pointerdown", event => {
+  if (event.target !== picture) return;
   dragged = false;
   if (event.pointerType !== "mouse" || event.button !== 0 || !viewer.classList.contains("zoomed")) return;
   const { clientX, clientY, pointerId } = event;
   const { scrollLeft, scrollTop } = stage;
-  picture.setPointerCapture(pointerId);
+  const target = picture;
+  target.setPointerCapture(pointerId);
   function pan(move: PointerEvent) {
     const x = clientX - move.clientX;
     const y = clientY - move.clientY;
@@ -92,14 +135,15 @@ picture.addEventListener("pointerdown", event => {
     dragged = true;
     stage.scrollTo(scrollLeft + x, scrollTop + y);
   }
-  picture.addEventListener("pointermove", pan);
-  picture.addEventListener("lostpointercapture", () => picture.removeEventListener("pointermove", pan), { once: true });
+  target.addEventListener("pointermove", pan);
+  target.addEventListener("lostpointercapture", () => target.removeEventListener("pointermove", pan), { once: true });
 });
-picture.onclick = event => { if (!dragged) toggleZoom(event); };
+stage.onclick = event => { if (event.target === picture && !dragged) toggleZoom(event); };
 // Keep focus and the image in the dialog until the fade finishes. With reduced
 // motion there are no transitions to wait for.
 async function closeViewer() {
   if (!viewer.open || viewer.classList.contains("closing")) return;
+  ++request;
   viewer.classList.add("closing");
   await Promise.allSettled(viewer.getAnimations().map(animation => animation.finished));
   viewer.close();
@@ -127,7 +171,9 @@ viewer.addEventListener("keydown", event => {
   }
 });
 viewer.addEventListener("close", () => {
+  if (viewer.open) return;
   images = [];
+  stage.replaceChildren(picture);
   picture.removeAttribute("src");
 });
 window.addEventListener("resize", () => { if (viewer.open) fit(); });

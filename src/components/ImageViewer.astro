@@ -78,17 +78,20 @@
   :focus-visible { outline: 2px solid #ddfc99; outline-offset: 2px; }
   svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .stage {
+    position: relative;
     width: 100%;
     /* Give every image the same frame, including when zoomed. */
     aspect-ratio: 2.1;
     min-height: 0;
     border-radius: 8px;
-    overflow: auto;
+    overflow: clip;
     overscroll-behavior: contain;
     display: flex;
     container-type: size;
   }
   img { display: block; margin: auto; flex: none; width: min(100%, calc(100cqh * var(--ratio))); height: auto; border-radius: inherit; cursor: zoom-in; }
+  .stage img[aria-hidden] { position: absolute; pointer-events: none; opacity: 0; }
+  .zoomed .stage { overflow: auto; }
   .zoomed img { width: var(--zoom-width); height: auto; cursor: grab; }
   .zoomed img:active { cursor: grabbing; }
   .caption {
