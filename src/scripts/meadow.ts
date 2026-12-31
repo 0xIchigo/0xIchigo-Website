@@ -2,7 +2,7 @@ import type { State, Status } from "./engine";
 
 let canvas = document.querySelector("canvas")!;
 const coast = document.querySelector<HTMLImageElement>(".coast")!;
-const button = document.querySelector<HTMLButtonElement>("footer button")!;
+const button = document.querySelector<HTMLButtonElement>("[data-scene]")!;
 const viewer = document.querySelector<HTMLDialogElement>("#image-viewer")!;
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let paused = motion.matches;

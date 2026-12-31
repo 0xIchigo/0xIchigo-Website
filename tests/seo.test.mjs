@@ -12,6 +12,22 @@ const combined = read('/llms-full.txt');
 const sitemap = read('/sitemap.xml');
 const rss = read('/rss.xml');
 
+test('the player lists only the published MP3s and starts without autoplay or audio preloading', () => {
+  const files = readdirSync('public/music', { withFileTypes: true })
+    .filter(file => file.isFile() && !file.name.startsWith('.') && /\.mp3$/i.test(file.name));
+  for (const path of urls) {
+    const html = read(path + 'index.html');
+    const audio = html.match(/<audio\b[^>]*>/g);
+    assert.equal(audio?.length, 1);
+    assert.match(audio[0], /preload="none"/);
+    assert.doesNotMatch(audio[0], /autoplay|\bsrc=/);
+    assert.ok(html.includes('data-scene'));
+    const playlist = html.match(/data-tracks="([^"]*)"/)[1];
+    assert.equal(playlist === '[]', files.length === 0);
+    for (const file of files) assert.ok(existsSync('dist/music/' + file.name));
+  }
+});
+
 test('the writing link opens the blog from the HTML and Markdown bios', () => {
   assert.match(read('/index.html'), /I <a href="\/blog\/"[^>]*>write<\/a> cultural theory/);
   assert.ok(read('/about.md').includes(`I [write](${origin}/blog/) cultural theory`));

@@ -3,6 +3,7 @@ import { getImage } from "astro:assets";
 import remi from "../assets/remi.jpg";
 import Seo from "../components/Seo.astro";
 import ImageViewer from "../components/ImageViewer.astro";
+import MusicPlayer from "../components/MusicPlayer.astro";
 import PostMeta from "../components/PostMeta.astro";
 import { profile, work } from "../lib/profile";
 import { pages, posts, tabs, siteName, type Page } from "../lib/site";
@@ -184,7 +185,8 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
             </svg>
           </a>
         </nav>
-        <button hidden type="button" aria-label="Pause scene" title="Pause scene">
+        <MusicPlayer />
+        <button data-scene hidden type="button" aria-label="Pause scene" title="Pause scene">
           <svg class="wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
             <path d="M2 8h9a2.9 2.9 0 1 0-2.9-2.9M2 12h17a2.8 2.8 0 1 0-2.8-2.8M5 16h9a2.85 2.85 0 1 1-2.85 2.85"/>
           </svg>
@@ -199,6 +201,7 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
     <script>
       import "../scripts/tabs";
       import "../scripts/meadow";
+      import "../scripts/music";
     </script>
   </body>
 </html>
@@ -598,8 +601,8 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  footer { justify-content: space-between; margin-bottom: -6px; }
-  footer nav { margin-left: -10px; gap: 3px; }
+  footer { position: relative; gap: 9px; margin-bottom: -6px; }
+  footer nav { margin-left: -10px; margin-right: auto; gap: 3px; }
   footer nav a { width: 42px; height: var(--footer-height); }
   footer nav a:hover { background: #ffffff0d; }
   svg { width: 22px; height: 22px; }
@@ -648,6 +651,9 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
   }
   @media (max-width: 350px) {
     .work small { display: none; }
+    footer { gap: 6px; }
+    footer:has(:global([data-player]:not([hidden]))) nav a { width: 38px; }
+    footer:has(:global([data-player]:not([hidden]))) .wind { display: none; }
   }
   @media (max-height: 430px) {
     body { padding-block: 44px 6px; }

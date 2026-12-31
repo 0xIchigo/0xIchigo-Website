@@ -12,6 +12,14 @@ A static Astro profile, portfolio and blog.
 
 The author and link are optional. You can also use just a title, put a link directly below the title, or leave the file empty to hide the bullet. Commit to `main` and Vercel will update the site and Markdown profile automatically.
 
+## Music player
+
+Run `npm run dev`, open Music next to the wind control and choose local MP3s to try a playlist in your browser. These files stay on your device and the selection clears on reload.
+
+To publish a playlist, add MP3s you can publicly distribute to `public/music/`. Every file in that folder will be public. Name each track `01 - Artist - Title.mp3`, `02 - Artist - Title.mp3` and so on. The build sorts tracks by filename and the player displays the title and artist. It stays hidden on the public site when the folder contains no MP3s.
+
+Visitors start playback with Play. The playlist loops and keeps playing as they switch tabs and open posts. The music button expands the seek, volume and track controls.
+
 ## Development
 
 Run `npm ci` and `npm run dev` from this folder. Use `npm run build` to write the static site to `dist/` and `npm run preview` to serve the build locally.
