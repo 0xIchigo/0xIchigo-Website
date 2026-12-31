@@ -38,11 +38,12 @@ function show(position: number) {
   fit();
   previous.hidden = next.hidden = images.length < 2;
   count.textContent = images.length > 1 ? (index + 1) + " / " + images.length : "Cover image";
-  caption.textContent = image.alt;
+  const title = image.closest("article")!.getAttribute("aria-label");
+  caption.textContent = image.alt || title;
   const width = image.naturalWidth || Number(image.getAttribute("width"));
   const height = image.naturalHeight || Number(image.getAttribute("height"));
-  viewer.style.setProperty("--ratio", String(width && height ? width / height : 1));
-  picture.alt = image.alt || image.closest("article")!.getAttribute("aria-label") + " cover";
+  picture.style.setProperty("--ratio", String(width && height ? width / height : 1));
+  picture.alt = image.alt || title + " cover";
   picture.src = location.protocol !== "file:" && image.dataset.full
     ? image.dataset.full : image.currentSrc || image.src;
 }
@@ -95,12 +96,26 @@ picture.addEventListener("pointerdown", event => {
   picture.addEventListener("lostpointercapture", () => picture.removeEventListener("pointermove", pan), { once: true });
 });
 picture.onclick = event => { if (!dragged) toggleZoom(event); };
-viewer.querySelector<HTMLButtonElement>("[data-close]")!.onclick = () => viewer.close();
+// Keep focus and the image in the dialog until the fade finishes. With reduced
+// motion there are no transitions to wait for.
+async function closeViewer() {
+  if (!viewer.open || viewer.classList.contains("closing")) return;
+  viewer.classList.add("closing");
+  await Promise.allSettled(viewer.getAnimations().map(animation => animation.finished));
+  viewer.close();
+  viewer.classList.remove("closing");
+}
+
+viewer.querySelector<HTMLButtonElement>("[data-close]")!.onclick = closeViewer;
+viewer.addEventListener("cancel", event => {
+  event.preventDefault();
+  closeViewer();
+});
 viewer.addEventListener("click", event => {
   if (event.target !== viewer) return;
   const { left, right, top, bottom } = viewer.getBoundingClientRect();
   if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
-    viewer.close();
+    closeViewer();
   }
 });
 viewer.addEventListener("keydown", event => {
@@ -116,4 +131,4 @@ viewer.addEventListener("close", () => {
   picture.removeAttribute("src");
 });
 window.addEventListener("resize", () => { if (viewer.open) fit(); });
-window.addEventListener("popstate", () => { if (viewer.open) viewer.close(); });
+window.addEventListener("popstate", closeViewer);

@@ -28,7 +28,7 @@
 
 <style>
   :global(html:has(#image-viewer[open])) { overflow: hidden; }
-  :global(body:has(#image-viewer[open]) main) { opacity: 0; }
+  :global(body:has(#image-viewer[open]:not(.closing)) main) { opacity: 0; }
   dialog {
     --inset: clamp(12px, 2vw, 20px);
     position: fixed;
@@ -50,6 +50,15 @@
   }
   dialog[open] { display: flex; flex-direction: column; gap: 14px; }
   dialog::backdrop { background: rgb(10 14 18 / 20%); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(main) { transition: opacity 180ms ease-out; }
+    :global(body:has(#image-viewer[open]:not(.closing)) main) { transition-duration: 140ms; }
+    dialog, dialog::backdrop { transition: opacity 200ms ease-out; }
+    dialog.closing, dialog.closing::backdrop { opacity: 0; transition-duration: 150ms; }
+    @starting-style {
+      dialog[open], dialog[open]::backdrop { opacity: 0; }
+    }
+  }
   .tools, .group, button { display: flex; align-items: center; }
   .tools { justify-content: space-between; font-variant-numeric: tabular-nums; }
   .group { gap: 10px; }
@@ -69,7 +78,8 @@
   svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .stage {
     width: 100%;
-    aspect-ratio: var(--ratio);
+    /* Give every image the same frame, including when zoomed. */
+    aspect-ratio: 2.1;
     min-height: 0;
     border-radius: 8px;
     overflow: auto;
@@ -82,18 +92,25 @@
   .zoomed img:active { cursor: grabbing; }
   .caption {
     text-align: center;
-    max-width: 70ch;
+    width: 100%;
     align-self: center;
+    align-content: safe center;
     flex: none;
+    height: 1.45em;
     color: #ffffffe0;
     text-wrap: balance;
     max-height: 15dvh;
     overflow: auto;
   }
-  .caption:empty { display: none; }
+  @media (max-width: 800px) {
+    .caption { height: 2.9em; }
+  }
   @media (max-width: 540px) {
     dialog[open] { gap: 10px; }
     .caption { font-size: 14px; }
+  }
+  @media (max-width: 350px) {
+    .caption { height: 4.35em; }
   }
   @media (max-height: 440px) {
     dialog[open] { --inset: 10px; gap: 6px; }
